@@ -46,13 +46,13 @@
   const order = (o) => card(`
     <div class="row between"><div class="row g10">${avatar(o.gc, 22)}<span class="bs">${o.group}</span></div>${chip(o.status, o.sc, 's')}</div>
     <div class="row g12">${thumb(o.bg, 52)}<div class="col g0 grow"><span class="h3">${o.title}</span><span class="cap muted">${o.sub}</span></div></div>
-    <div class="row between"><span class="h3">${o.price}</span>${btn(o.cta, { sm: true, type: o.ctaType || 'primary', go: o.go, toast: o.toast })}</div>`, { attrs: `data-status="${o.key}"` });
+    <div class="row between"><span class="h3">${o.price}</span>${btn(o.cta, { sm: true, type: o.ctaType || 'primary', go: o.go, toast: o.toast })}</div>`, { attrs: `data-status="${o.key}"`, bg: o.cardBg, style: o.cardBg ? 'border:0' : '' });
   F.screen('f18', {
     title: '18 Pesanan Saya', group: 'fan', nav: 'fan', active: 'Pesanan',
     body: () => `
       ${h1row('Pesanan saya', ib('search', { toast: 'Cari pesanan' }))}
-      <div class="hscroll" style="gap:8px">${['Semua', 'Belum bayar', 'Diproses', 'Dikirim', 'Selesai'].map((l, i) => chip(l, i ? 'white' : 'ink', 'm', `data-group="st" data-key="${l}"`)).join('')}</div>
-      ${card(`${cic('package', 'white', 36, 18)}<div class="col g0 grow"><span class="bs">Pesanan siap diambil</span><span class="cap">${D.event.name} · ${D.event.date}</span></div>${chip('QR ambil', 'ink', 's')}`, { row: true, bg: 'mint', go: 'f19b', style: 'align-items:center;padding:12px 16px;border:0', attrs: 'data-pickup' })}
+      <div class="hscroll" style="gap:8px">${['Semua', 'Belum bayar', 'Diproses', 'Siap diambil', 'Dikirim', 'Selesai'].map((l, i) => chip(l, i ? 'white' : 'ink', 'm', `data-group="st" data-key="${l}"`)).join('')}</div>
+      ${order({ key: 'Siap diambil', group: 'Amai Monogatari', gc: 'pink', status: 'Siap diambil', sc: 'white', bg: 'yellow', title: 'Photocard Set + T-shirt', sub: '3 barang · ambil di Booth B3, Sab 29 Nov', price: 'Rp320.000', cta: 'Detail', go: 'f19b', cardBg: 'mint' })}
       ${order({ key: 'Dikirim', group: 'Amai Monogatari', gc: 'pink', status: 'Dikirim', sc: 'blue', bg: 'pink', title: 'Photocard Set Vol.2', sub: '2 barang · resi JN0012345678', price: 'Rp170.000', cta: 'Lacak', go: 'f19' })}
       ${order({ key: 'Diproses', group: 'Yume Palette', gc: 'mint', status: 'Diproses', sc: 'yellow', bg: 'mint', title: 'Light Stick v2', sub: 'PO ditutup 30 Nov · kirim Jan 2027', price: 'Rp268.000', cta: 'Detail', go: 'f20' })}
       ${order({ key: 'Belum bayar', group: 'Amai Monogatari', gc: 'pink', status: 'Belum bayar', sc: 'pink', bg: 'yellow', title: 'T-shirt Tour 2026', sub: 'Bayar sebelum 20.12 WIB', price: 'Rp175.000', cta: 'Bayar', ctaType: 'yellow', go: 'f13' })}
@@ -383,6 +383,7 @@
   const SOC = ['instagram', 'xlogo', 'facebook', 'youtube', 'tiktok', 'link'];
   const idolTabs = (on) => `<div class="tabs spread">${[['Postingan', 'f09a'], ['Foto', 'f09b'], ['Jadwal', 'f09c'], ['Shop', 'f09d']].map(([l, go]) => `<span class="tb ${l === on ? 'on' : ''}" ${l === on ? '' : `data-go="${go}"`} style="padding-left:6px;padding-right:6px">${l}</span>`).join('')}</div>`;
   const idolPost = (o) => card(`
+    ${o.pinned ? `<span class="row g6 cap muted" style="font-weight:700;margin-bottom:-4px">${icon('pinned', 14)}Disematkan</span>` : ''}
     <div class="row g10">${avatar(o.c, 36)}<div class="col g0 grow"><span class="row g6 bs">${o.name}${icon('verified', 16)}</span><span class="cap muted" style="font-weight:400">${o.time}</span></div><span class="tap" data-sheet="report">${icon('more', 22, 'var(--muted)')}</span></div>
     <div class="body">${o.text}</div>
     <div style="display:grid;grid-template-columns:2fr 1fr;grid-template-rows:100px 100px;gap:6px">
@@ -410,7 +411,6 @@
             <span class="body"><b>${D.group.followers}</b> <span class="muted">pengikut</span> · <b>${D.group.posts}</b> <span class="muted">postingan</span></span>
           </div>
           <div class="row g10">${fol ? `<button class="btn secondary sm" data-sheet="follow" style="flex:1;min-height:46px">${icon('check', 18)}Mengikuti${icon('chevron-down', 18)}</button>` : `<button class="btn primary sm" data-follow-now style="flex:1;min-height:46px">${icon('plus', 18)}Ikuti</button>`}${F.ib('bell', { attrs: 'data-bell' })}</div>
-          ${card(`<span class="row g6 lab">${icon('pinned', 14)}Disematkan</span><span class="bs" style="font-size:15px">Weekend Stage 29 Nov! Pemesanan tiket cheki sudah dibuka di Shop. Batas 5 tiket per orang ya~</span><div class="row between"><span class="cap" style="font-weight:400">Amai Monogatari · 2 hari lalu</span>${chip('Pesan cheki', 'ink', 's', 'data-go="f11a" style="cursor:pointer"')}</div>`, { bg: 'yellow', flat: true, style: 'gap:8px' })}
           <div class="row g10">
             ${card(`${cic('megaphone', 'pink', 36, 18)}<div class="col g0"><span class="bs">Channel</span><span class="cap muted" style="font-weight:400">3,4 rb anggota</span></div>`, { row: true, go: 'f27', cls: 'grow', style: 'align-items:center;padding:12px;gap:10px' })}
             ${card(`${cic('users', 'mint', 36, 18)}<div class="col g0"><span class="bs">Komunitas</span><span class="cap muted" style="font-weight:400">1,2 rb anggota</span></div>`, { row: true, go: 'f09f', cls: 'grow', style: 'align-items:center;padding:12px;gap:10px' })}
@@ -427,6 +427,7 @@
           ${card(`<div class="row between"><span class="h3">Member (${D.members.length})</span><span class="cap muted tap" data-toast="Menampilkan semua member">Lihat semua</span></div>
             ${D.members.map((m) => `<div class="col g6" data-mem><div class="row g12 tap">${avatar(m.color, 40)}<div class="col g0 grow"><span class="bs">${m.name}</span><span class="cap muted" style="font-weight:400">${m.role}</span></div><span data-chev style="transition:transform .2s">${icon('chevron-down', 20)}</span></div><div class="cap muted hidden" data-more style="padding-left:52px;font-weight:400">Cheki PO ${F.rp(m.po)} · OTS ${F.rp(m.ots)}</div></div>`).join('')}`)}
           ${idolTabs('Postingan')}
+          ${idolPost({ pinned: true, name: 'Amai Monogatari', c: 'pink', time: '27 Nov', text: 'Weekend Stage 29 Nov! Pemesanan tiket cheki sudah dibuka di Shop. Batas 5 tiket per orang ya~', a: 'blue', b: 'yellow', d: 'pink' })}
           ${idolPost({ name: 'Lissa', c: 'pink', time: '23 Nov, 23.52', text: 'Pulang latihan, makan, tidur sebentar, terus bangun lagi. Sampai ketemu Sabtu ya!', a: 'pink', b: 'yellow', d: 'mint' })}
           ${idolPost({ name: 'Velyne', c: 'mint', time: '23 Nov, 20.10', text: 'Kostum baru untuk Weekend Stage sudah jadi~', a: 'blue', b: 'pink', d: 'yellow' })}
         </div>
@@ -482,8 +483,7 @@
       <div class="lab muted">November – Desember 2026</div>
       ${evRow({ d: 'Sab', n: '29', m: 'Nov', t: 'Weekend Stage', v: 'GOR Bulungan, Jakarta', tag: 'Cheki tersedia' })}
       ${evRow({ d: 'Min', n: '30', m: 'Nov', t: 'Weekend Stage Day 2', v: 'GOR Bulungan, Jakarta', tag: 'Cheki tersedia' })}
-      ${evRow({ d: 'Min', n: '07', m: 'Des', t: 'Amai Monogatari × Yume Palette Fest', v: 'Sabuga, Bandung', tag: 'Tiket + cheki' })}
-      ${evRow({ d: 'Min', n: '16', m: 'Nov', t: 'Mini Live Kemang', v: 'Kemang Hall', tag: 'Selesai', done: true })}`,
+      ${evRow({ d: 'Min', n: '07', m: 'Des', t: 'Amai Monogatari × Yume Palette Fest', v: 'Sabuga, Bandung', tag: 'Tiket + cheki' })}`,
   });
 
   /* ---------- 09d Shop ---------- */

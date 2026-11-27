@@ -11,6 +11,13 @@
       { name: 'Debo', role: 'Dance · Vokal', color: 'pink', po: 35000, ots: 40000, left: 14 },
     ],
     groupCheki: { po: 120000, ots: 135000 },
+    yumeMembers: [
+      { name: 'Eiri', role: 'Leader', color: 'pink', po: 35000, ots: 40000, left: 7 },
+      { name: 'Yola', role: 'Vokal', color: 'mint', po: 35000, ots: 40000, left: 12 },
+      { name: 'Arisu', role: 'Dance', color: 'blue', po: 35000, ots: 40000, left: 4 },
+      { name: 'Tara', role: 'Termuda', color: 'yellow', po: 35000, ots: 40000, left: 0 },
+    ],
+    yumeCheki: { po: 100000, ots: 110000 },
     groups: [
       { name: 'Amai Monogatari', color: 'pink', type: 'Idol Group', members: ['Lissa', 'Velyne', 'Prew', 'Ai', 'Debo'] },
       { name: 'Yume Palette', color: 'mint', type: 'Idol Group', members: ['Eiri', 'Yola', 'Arisu', 'Tara'] },

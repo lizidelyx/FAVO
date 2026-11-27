@@ -257,18 +257,25 @@
     f11a: { event: 'Weekend Stage', date: 'Sab, 29 Nov', venue: 'GOR Bulungan', kind: 'cheki' },
     f11c: { event: '3rd Anniversary Live', date: 'Min, 14 Des', venue: 'Live house Kemang', kind: 'entry' },
   };
-  const OTS_LEFT = { Lissa: 2, Velyne: 9, Prew: 4, Ai: 0, Debo: 6 };
+  const OTS_LEFT = { Lissa: 2, Velyne: 9, Prew: 4, Ai: 0, Debo: 6, Eiri: 7, Yola: 12, Arisu: 4, Tara: 0 };
+  /* Konteks event yang dipesan: Amai Monogatari (PO) atau Yume Palette (OTS hari ini) */
+  const ORDER_EV = {
+    amai: { event: 'Weekend Stage', group: 'Amai Monogatari', gc: 'pink', date: 'Sab, 29 Nov', venue: 'GOR Bulungan', bg: 'blue', members: () => D.members, gch: () => D.groupCheki, ots: false },
+    yume: { event: 'Mangdu Fest', group: 'Yume Palette', gc: 'mint', date: 'Hari ini, 28 Nov', venue: 'Mangga Dua Square', bg: 'mint', members: () => D.yumeMembers, gch: () => D.yumeCheki, ots: true },
+  };
+  const curEv = () => ORDER_EV[st().orderEv] || ORDER_EV.amai;
+  const isOts = () => curEv().ots || !!st().dayH;
   const evHead = (bg, t, s2) => card(`${art(bg, 56, 56, 36, 'cream', 14)}<div class="col g2 grow"><div class="bs">${t}</div><div class="cap muted" style="font-weight:400">${s2}</div></div>`, { row: true, style: 'align-items:center;gap:12px' });
-  const memList = (ots) => card(D.members.map((m, i) => {
+  const memList = (ots) => card(curEv().members().map((m, i) => {
     const left = ots ? OTS_LEFT[m.name] : m.left, price = ots ? m.ots : m.po;
     return `${i ? F.hr() : ''}<div class="row g12" style="padding:12px 0;${left ? '' : 'opacity:.55'}">${avatar(m.color, 44)}
       <div class="col g0 grow"><span class="bs">${m.name}</span><span class="cap"><b style="font-weight:600">${F.rp(price)}</b> <span class="${left ? 'muted' : 'danger'}" style="font-weight:400">· ${left ? 'Sisa ' + left : 'Habis'}</span></span></div>
       ${left ? stepper(0, { price, key: m.name, max: Math.min(left, 10) }) : chip('Habis', 'white', 's', 'style="color:var(--muted)"')}</div>`;
   }).join(''), { style: 'gap:0;padding:4px 16px' });
   const groupRow = (ots) => {
-    const n = D.members.length, price = ots ? D.groupCheki.ots : D.groupCheki.po;
+    const ms = curEv().members(), gc = curEv().gch(), n = ms.length, price = ots ? gc.ots : gc.po;
     return `<div class="card bg-yellow row" style="border:0;align-items:center;gap:12px">
-      <span class="row" style="gap:0">${D.members.slice(0, 3).map((m, i) => `<span style="margin-left:${i ? -14 : 0}px;border:2px solid #fff;border-radius:50%;display:inline-flex">${avatar(m.color, 30)}</span>`).join('')}<span class="cic" style="width:34px;height:34px;margin-left:-14px;background:var(--ink);color:#fff;font-size:12px;font-weight:800;border:2px solid #fff">+${n - 3}</span></span>
+      <span class="row" style="gap:0">${ms.slice(0, 3).map((m, i) => `<span style="margin-left:${i ? -14 : 0}px;border:2px solid #fff;border-radius:50%;display:inline-flex">${avatar(m.color, 30)}</span>`).join('')}<span class="cic" style="width:34px;height:34px;margin-left:-14px;background:var(--ink);color:#fff;font-size:12px;font-weight:800;border:2px solid #fff">+${n - 3}</span></span>
       <div class="col g0 grow"><span class="bs">Cheki grup</span><span class="cap muted" style="font-weight:400">${F.rp(price)} · ${n} member</span></div>
       ${stepper(0, { price, key: 'Grup', max: 5 })}</div>`;
   };
@@ -282,12 +289,12 @@
   F.screen('f11a', {
     title: '11a Pesan Tiket Cheki (PO / OTS hari H)', group: 'fan',
     body: () => {
-      const ots = !!st().dayH;
+      const ots = isOts(), E = curEv();
       return `
       ${topCart('Pesan tiket cheki')}
-      ${evHead('blue', 'Weekend Stage · Amai Monogatari', 'Sab, 29 Nov · GOR Bulungan')}
+      ${evHead(E.bg, E.event + ' · ' + E.group, E.date + ' · ' + E.venue)}
       ${ots
-        ? `<div class="card bg-yellow row" style="border:0;align-items:center;gap:10px;padding:12px 14px">${chip('Hari ini', 'ink', 's')}<span class="cap" style="font-weight:600">Penjualan OTS dibuka. PO sudah ditutup, jadi berlaku harga OTS.</span></div>`
+        ? `<div class="card bg-yellow row" style="border:0;align-items:center;gap:10px;padding:12px 14px">${chip('Hari ini', 'ink', 's')}<span class="cap" style="font-weight:600">Penjualan OTS dibuka di lokasi. Harga OTS berlaku; tiket langsung bisa dipakai check-in di booth.</span></div>`
         : `<div class="card row" style="align-items:center;gap:10px;padding:12px 14px">${icon('clock', 18)}<span class="cap" style="font-weight:400"><b>Harga PO</b> sampai 28 Nov, 20.00. Jika kuota masih ada, <b>OTS</b> dibuka di hari acara (mulai Rp40.000).</span></div>`}
       ${sh(ots ? 'Pilih member · harga OTS' : 'Pilih member & jumlah')}
       ${memList(ots)}
@@ -303,11 +310,12 @@
     const b = F.screens[id]; const ev = EV[id];
     const items = (root) => [...root.querySelectorAll('[data-stepper][data-key]')].map((s2) => {
       const k = s2.dataset.key, q = +s2.querySelector('.val').textContent, price = +s2.dataset.price;
-      const m = D.members.find((x) => x.name === k), isEntry = ev.kind === 'entry', ots = !isEntry && !!st().dayH;
+      const isEntry = ev.kind === 'entry', E = isEntry ? { event: ev.event, date: ev.date, venue: ev.venue, group: 'Amai Monogatari', gc: 'pink', members: () => D.members } : curEv();
+      const m = E.members().find((x) => x.name === k), ots = !isEntry && isOts();
       return q > 0 && {
-        key: `${ev.kind}:${ev.event}:${k}${ots ? ':ots' : ''}`, kind: ev.kind, name: isEntry ? `Tiket ${k}` : k === 'Grup' ? 'Cheki grup' : `Cheki · ${k}`,
-        sub: `${ev.event} · ${ev.date}${ots ? ' · OTS' : ''}`, price, qty: q, max: 10, bg: isEntry ? 'blue' : m ? m.color : 'yellow',
-        group: 'Amai Monogatari', gc: 'pink', member: k, event: ev.event, date: ev.date, venue: ev.venue, ots,
+        key: `${ev.kind}:${E.event}:${k}${ots ? ':ots' : ''}`, kind: ev.kind, name: isEntry ? `Tiket ${k}` : k === 'Grup' ? 'Cheki grup' : `Cheki · ${k}`,
+        sub: `${E.event} · ${E.date}${ots ? ' · OTS' : ''}`, price, qty: q, max: 10, bg: isEntry ? 'blue' : m ? m.color : 'yellow',
+        group: E.group, gc: E.gc, member: k, event: E.event, date: E.date, venue: E.venue, ots,
       };
     }).filter(Boolean);
     F.screen(id, Object.assign({}, b, {
@@ -573,5 +581,28 @@
     const b = F.screens[id]; if (!b) return;
     if (b.raw) { const r = b.raw; F.screen(id, Object.assign({}, b, { raw: () => r() + F.navbar('fan', 'Beranda') })); }
     else if (!b.nav) F.screen(id, Object.assign({}, b, { nav: 'fan', active: 'Beranda' }));
+  });
+
+  /* Shop · Cheki & Acara: event Yume Palette hari ini (OTS) + konteks pesanan */
+  const b08 = F.screens.f08;
+  F.screen('f08', Object.assign({}, b08, {
+    mount: (root) => {
+      const c = b08.mount && b08.mount(root);
+      root.querySelectorAll('[data-go="f11a"], [data-go="f08b"]').forEach((el) => el.addEventListener('click', () => { st().orderEv = 'amai'; S.save(); }, true));
+      const nt = root.querySelector('.note');
+      if (nt) {
+        nt.insertAdjacentHTML('afterend', card(`
+          <div class="row between"><div class="row g8">${chip('HARI INI', 'ink', 's')}${chip('OTS dibuka', 'yellow', 's')}</div><span class="cap muted" style="font-weight:400">28 Nov</span></div>
+          <div class="row g12">${art('mint', 56, 56, 36, 'cream', 14)}<div class="col g2 grow"><div class="bs">Mangdu Fest · Yume Palette</div><div class="row g6 cap muted" style="font-weight:400">${icon('pin', 14)}Mangga Dua Square · DS 14.00–16.00</div></div></div>
+          ${btn('Pesan tiket cheki', { full: true, attrs: 'data-yume' })}`, { style: 'gap:10px;padding:12px', attrs: 'data-yume-card' }));
+        root.querySelector('[data-yume]').addEventListener('click', () => { st().orderEv = 'yume'; S.save(); F._navCount++; F.go('f11a'); });
+      }
+      return c;
+    },
+  }));
+  /* Layar lain yang membuka 11a (notifikasi, profil, feed) memakai event Amai Monogatari */
+  ['f04', 'f06', 'f09a', 'f08b'].forEach((id) => {
+    const b = F.screens[id]; if (!b) return;
+    F.screen(id, Object.assign({}, b, { mount: (root) => { const c = b.mount && b.mount(root); root.querySelectorAll('[data-go="f11a"]').forEach((el) => el.addEventListener('click', () => { st().orderEv = 'amai'; S.save(); }, true)); return c; } }));
   });
 })();

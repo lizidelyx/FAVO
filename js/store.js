@@ -83,9 +83,12 @@
       c.done = true; c.paid = t;
       save();
     },
-    chekiTickets(ev = 'Weekend Stage') { return s.tickets.filter((t) => t.kind === 'cheki' && t.event === ev); },
-    checkIn(ev = 'Weekend Stage') {
-      const ts = this.chekiTickets(ev).filter((t) => t.status === 'belum');
+    chekiTickets(ev) { return s.tickets.filter((t) => t.kind === 'cheki' && (!ev || t.event === ev)); },
+    /* check-in di booth event hari ini; kalau tidak ada, event pertama yang tiketnya belum check-in */
+    checkIn(ev) {
+      const belum = this.chekiTickets().filter((t) => t.status === 'belum');
+      const target = ev || ((belum.find((t) => /Hari ini/.test(t.date)) || belum[0] || {}).event);
+      const ts = belum.filter((t) => t.event === target);
       ts.forEach((t) => { t.status = 'antre'; t.queue = 'A-0' + String(s.nextQueue++).padStart(2, '0'); });
       save();
       return ts;

@@ -98,7 +98,9 @@
       </div>
       ${card(`${cic('edit', 'yellow', 36, 18)}<span class="body muted grow">Tulis status untuk pengikut…</span>${icon('image', 22)}`, { row: true, toast: 'Tulis status baru', style: 'align-items:center;padding:10px 14px' })}
       ${listItem('megaphone', 'pink', 'Channel broadcast', 'Kirim pengumuman ke 3,4 rb anggota', { go: 'm2b' })}
-      ${card(`<div class="row between"><span class="row g6">${icon('pinned', 14)}<span class="lab">Disematkan · Amai Monogatari</span></span><span class="tap" data-sheet="pinned">${icon('more', 20)}</span></div><div class="bs" style="font-size:15px">Weekend Stage 29 Nov! Pemesanan tiket cheki sudah dibuka di Shop.</div>`, { bg: 'yellow', style: 'border:0;gap:6px' })}
+      ${card(`<span class="row g6 cap muted" style="font-weight:700;margin-bottom:-4px">${icon('pinned', 14)}Disematkan</span><div class="row g10">${avatar('pink', 36)}<div class="col g0 grow"><span class="bs">Amai Monogatari</span><span class="cap muted">27 Nov, 10.00</span></div><span class="tap" data-sheet="pinned">${icon('more', 20)}</span></div>
+        <div class="body" style="font-size:15px">Weekend Stage 29 Nov! Pemesanan tiket cheki sudah dibuka di Shop. Batas 5 tiket per orang ya~</div>
+        <div class="row g16 cap muted"><span class="row g6">${icon('heart', 18)} 3,1 rb</span><span class="row g6 tap" data-go="m1b">${icon('message', 18)} 204</span><span class="row g6">${icon('eye', 18)} 12 rb dilihat</span></div>`)}
       ${card(`<div class="row g10">${avatar('pink', 36)}<div class="col g0 grow"><span class="bs">Lissa</span><span class="cap muted">23 Nov, 23.52</span></div><span class="tap" data-sheet="status">${icon('more', 20)}</span></div>
         <div class="body" style="font-size:15px">Pulang latihan, makan, tidur sebentar, terus bangun lagi. Sampai ketemu Sabtu ya!</div>
         <div class="row g16 cap muted"><span class="row g6">${icon('heart', 18)} 2,4 rb</span><span class="row g6 tap" data-go="m1b">${icon('message', 18)} 128</span><span class="row g6">${icon('eye', 18)} 8,9 rb dilihat</span></div>`)}`,
