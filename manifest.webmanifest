@@ -1,0 +1,14 @@
+{
+  "name": "FAVO · Prototype",
+  "short_name": "FAVO",
+  "description": "Prototype aplikasi FAVO untuk uji kegunaan",
+  "start_url": "./#/f01",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F3EF",
+  "theme_color": "#F7F3EF",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
