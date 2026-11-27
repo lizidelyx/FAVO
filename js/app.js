@@ -148,7 +148,7 @@
   }
   jump.addEventListener('change', () => { F._navCount++; go(jump.value); });
   document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => { F._navCount = 0; go(START[b.dataset.mode]); }));
-  document.getElementById('reset').addEventListener('click', () => { F._navCount = 0; go(START[groupOf(current)]); });
+  document.getElementById('reset').addEventListener('click', () => { if (F.store) F.store.reset(); F._navCount = 0; go(START[groupOf(current)]); });
 
   render(location.hash.replace('#/', '') || START.fan);
 })();

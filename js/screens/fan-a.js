@@ -75,26 +75,37 @@
   /* ---------- 04 Beranda (Feed) ---------- */
   const post = (o) => `
     <div class="col g0" style="margin:0 -20px;background:var(--cream)">
-      <div class="row g10" style="padding:12px 20px">${avatar(o.color, 36)}<div class="col g0 grow"><div class="row g6"><span class="bs">${o.name}</span>${icon('verified', 16)}</div><span class="cap ${o.promo ? '' : 'muted'}">${o.promo ? 'Dipromosikan' : o.time}</span></div><span class="tap" data-sheet="report">${icon('more', 22)}</span></div>
+      <div class="row g10" style="padding:12px 20px"><span class="tap" data-vg="${o.name}">${avatar(o.color, 36)}</span><div class="col g0 grow"><div class="row g6 tap" data-vg="${o.name}" style="align-self:flex-start"><span class="bs">${o.name}</span>${icon('verified', 16)}</div><span class="cap ${o.promo ? '' : 'muted'}">${o.promo ? 'Dipromosikan' : o.time}</span></div><span class="tap" data-sheet="report">${icon('more', 22)}</span></div>
       <div style="position:relative">${art(o.bg, '100%', 260, 150, 'cream', 0)}<span class="chip white s" style="position:absolute;top:12px;right:12px">1/3</span></div>
       <div style="padding:10px 20px" class="col g6">
-        <div class="row between"><div class="row g16">${icon('heart', 24, 'var(--danger)')}<span class="tap" data-sheet="comments">${icon('message', 24)}</span>${icon('send', 24)}</div>${icon('bookmark', 24)}</div>
-        <div class="bs">${o.likes} suka</div>
+        <div class="row between"><div class="row g16"><span class="tap fa-like" data-like-post="${o.handle}">${icon('heart', 24)}</span><span class="tap" data-sheet="comments" data-cpost="${o.handle}">${icon('message', 24)}</span><span class="tap" data-toast="Tautan postingan disalin">${icon('send', 24)}</span></div>${icon('bookmark', 24)}</div>
+        <div class="bs"><span data-likes="${o.handle}" data-base="${o.likes.replace('.', '')}">${o.likes}</span> suka</div>
         <div class="body" data-cap><b>${o.handle}</b>&nbsp; <span data-captext>${o.caption}</span></div>
         ${o.jp ? `<span class="cap muted tap" data-translate>Lihat terjemahan</span>` : ''}
         ${card(`${art('blue', 44, 44, 30)}<div class="col g0 grow"><div class="bs">${o.cardTitle}</div><div class="cap muted">${o.cardSub}</div></div>${chip('Pesan Sekarang', 'ink', 's')}`, { row: true, go: o.cardGo, style: 'align-items:center;padding:10px 12px;gap:10px' })}
-        <span class="cap muted tap" data-sheet="comments">Lihat semua 128 komentar</span>
+        <span class="cap muted tap" data-sheet="comments" data-cpost="${o.handle}">Lihat semua <span data-ccount="${o.handle}">128</span> komentar</span>
       </div>
     </div>`;
   F.screen('f04', {
     title: '04 Beranda (Feed)', group: 'fan', nav: 'fan', active: 'Beranda',
     body: () => `
-      <div class="row between"><div class="row g6"><span class="row g2"><i style="width:9px;height:12px;border-radius:50%;background:#111;display:block"></i><i style="width:9px;height:12px;border-radius:50%;background:#111;display:block"></i></span><div class="col g0"><span class="h3" style="line-height:18px">FAVO</span><span class="lab" style="font-size:7px;line-height:8px">fan commerce</span></div></div><div class="row g8">${ib('search', { go: 'f07' })}${ib('bell', { go: 'f06', dot: 3 })}</div></div>
+      <div class="row between"><div class="row g6"><span class="row g2"><i style="width:9px;height:12px;border-radius:50%;background:#111;display:block"></i><i style="width:9px;height:12px;border-radius:50%;background:#111;display:block"></i></span><div class="col g0"><span class="h3" style="line-height:18px">FAVO</span><span class="lab" style="font-size:7px;line-height:8px">fan commerce</span></div></div><div class="row g8">${ib('search', { go: 'f04s' })}${ib('bell', { go: 'f06', dot: 3 })}</div></div>
       <div class="hscroll">${story('Chika Idol', 'pink', { live: true, go: 'f05c' })}${story('Lumina 7', 'mint', { go: 'f05' })}${story('Band Senja', 'blue', { seen: true, go: 'f05' })}${story('Kirana', 'yellow', { sug: true, go: 'f05b' })}${story('Sora Nada', 'pink', { sug: true, go: 'f05' })}</div>
       ${post({ name: 'Chika Idol', color: 'pink', time: '2 mnt', bg: 'pink', likes: '2.418', handle: 'chikaidol', jp: true, caption: '週末ステージまであと4日！土曜日のチェキ会で待ってるね💛', cardTitle: 'Cheki Weekend Stage', cardSub: 'Sesi dibuka · mulai Rp35.000', cardGo: 'f11a' })}
       ${post({ name: 'Lumina 7', color: 'mint', promo: true, bg: 'mint', likes: '1.106', handle: 'lumina7', caption: 'Light Stick v2 edisi terbatas, PO dibuka sampai 30 Nov! 💚', cardTitle: 'Light Stick v2', cardSub: 'Edisi terbatas · Rp250.000', cardGo: 'f10' })}
       ${post({ name: 'Band Senja', color: 'blue', time: '3 jam', bg: 'blue', likes: '864', handle: 'bandsenja', caption: 'Teaser single baru, rilis Jumat ini 🎧', cardTitle: 'Band Senja · Profil', cardSub: 'Dengar teaser di Karya', cardGo: 'f09a' })}`,
     mount: (root) => {
+      const S = F.store, st = S.s;
+      const fmtN = (n) => n.toLocaleString('id-ID');
+      root.querySelectorAll('[data-like-post]').forEach((b) => {
+        const h = b.dataset.likePost, cnt = root.querySelector(`[data-likes="${h}"]`);
+        const paint = () => { const on = !!st.liked[h]; b.classList.toggle('on', on); cnt.textContent = fmtN(+cnt.dataset.base + (on ? 1 : 0)); };
+        paint();
+        b.addEventListener('click', () => { st.liked[h] = !st.liked[h]; S.save(); paint(); if (st.liked[h]) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } });
+      });
+      root.querySelectorAll('[data-ccount]').forEach((c) => (c.textContent = 128 + ((st.comments[c.dataset.ccount] || []).length)));
+      root.querySelectorAll('[data-cpost]').forEach((b) => b.addEventListener('click', () => { F._cpost = b.dataset.cpost; }, true));
+      root.querySelectorAll('[data-vg]').forEach((b) => b.addEventListener('click', () => { st.viewGroup = b.dataset.vg; S.save(); F._navCount++; F.go('f09a'); }));
       root.querySelectorAll('[data-translate]').forEach((t) => {
         const cap = t.parentElement.querySelector('[data-captext]'); const orig = cap.textContent;
         t.addEventListener('click', () => {
@@ -105,11 +116,31 @@
         });
       });
     },
+    sheetMount: {
+      comments: (ov) => {
+        const S = F.store, st = S.s, h = F._cpost || 'chikaidol';
+        const list = ov.querySelector('[data-clist]'), inp = ov.querySelector('[data-cinput]'), send = ov.querySelector('[data-csend]');
+        const row = (t) => `<div class="row top g10">${F.avatar('yellow', 32)}<div class="col g2 grow"><div class="row g6"><span class="bs">@${st.uname || 'kamu'}</span><span class="cap muted">baru saja</span></div><span class="body">${t}</span></div></div>`;
+        list.innerHTML = (st.comments[h] || []).map(row).join('');
+        const upd = () => (send.style.opacity = inp.value.trim() ? 1 : 0.35);
+        const go = () => {
+          const v = inp.value.trim(); if (!v) return;
+          const safe = v.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+          (st.comments[h] = st.comments[h] || []).push(safe); S.save();
+          list.insertAdjacentHTML('beforeend', row(safe)); inp.value = ''; upd();
+          const c = document.querySelector(`[data-ccount="${h}"]`); if (c) c.textContent = 128 + st.comments[h].length;
+          list.lastElementChild.scrollIntoView({ block: 'nearest' });
+        };
+        inp.addEventListener('input', upd); inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+        send.addEventListener('click', go);
+      },
+    },
     sheets: {
       comments: () => F.sheet(`
         <div class="h3">Komentar</div>
         ${[['Chika Idol ✓', 'pink', 'Makasih semuanya! Sampai ketemu Sabtu 💛', '2j'], ['fajar.r', 'mint', 'Semangat latihannya!', '1j'], ['nadia.s', 'blue', 'Aya lucu banget pas bagian reff 😆', '40m']].map(([n, c, t, tm]) => `<div class="row top g10">${avatar(c, 32)}<div class="col g2 grow"><div class="row g6"><span class="bs">${n}</span><span class="cap muted">${tm}</span></div><span class="body">${t}</span></div><span class="tap" data-sheet="report">${icon('more', 18, 'var(--muted)')}</span></div>`).join('')}
-        <div class="row g8"><input class="minifield" style="flex:1;padding:12px 14px;border-radius:999px" placeholder="Tulis komentar…"/>${F.cic('send', 'ink', 44, 20, '#fff')}</div>`),
+        <div data-clist class="col g12"></div>
+        <div class="row g8"><input class="minifield" data-cinput style="flex:1;padding:12px 14px;border-radius:999px;font-size:16px" placeholder="Tulis komentar…"/><button class="cic" data-csend aria-label="Kirim komentar" style="width:44px;height:44px;background:var(--ink);opacity:.35">${icon('send', 20, '#fff')}</button></div>`),
       report: () => F.sheet(`
         <div class="h3">Laporkan komentar</div>
         <div class="cap muted">Laporan bersifat anonim dan ditinjau pengelola grup serta admin FAVO.</div>
@@ -242,7 +273,27 @@
   const liveMount = (root) => {
     const inp = root.querySelector('[data-cin]');
     inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && inp.value.trim()) { addBubble(root, `<b>kamu</b>${inp.value.replace(/</g, '&lt;')}`); inp.value = ''; } });
-    root.querySelector('[data-like]').addEventListener('click', (e) => { const s = e.currentTarget.querySelector('svg'); const on = s.getAttribute('fill') === 'var(--danger)'; s.setAttribute('fill', on ? 'none' : 'var(--danger)'); s.setAttribute('stroke', on ? 'currentColor' : 'var(--danger)'); });
+    const likeBtn = root.querySelector('[data-like]'), stage = root.querySelector('.fa-full') || root;
+    const HC = ['#D94F6A', '#FFB5C1', '#FFE59A', '#ff7aa2', '#B7E1D1'];
+    const burst = (x, y) => {
+      for (let i = 0; i < 3; i++) {
+        const el = document.createElement('span'); el.className = 'float-heart';
+        const c = HC[Math.floor(Math.random() * HC.length)];
+        el.innerHTML = `<svg width="30" height="30" viewBox="0 0 24 24" fill="${c}" stroke="${c}" stroke-width="1"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`;
+        el.style.left = x - 15 + (Math.random() * 30 - 15) + 'px'; el.style.top = y - 30 + 'px';
+        el.style.setProperty('--dx', Math.round(Math.random() * 80 - 40) + 'px');
+        el.style.animationDelay = i * 90 + 'ms';
+        stage.appendChild(el); setTimeout(() => el.remove(), 1800);
+      }
+    };
+    likeBtn.addEventListener('click', () => {
+      const s = likeBtn.querySelector('svg'); s.setAttribute('fill', 'var(--danger)'); s.setAttribute('stroke', 'var(--danger)');
+      const r = likeBtn.getBoundingClientRect(), p = stage.getBoundingClientRect();
+      burst(r.left - p.left + r.width / 2, r.top - p.top);
+      likeBtn.classList.remove('pop'); void likeBtn.offsetWidth; likeBtn.classList.add('pop');
+    });
+    /* ketuk dua kali di layar live juga mengirim hati, seperti TikTok */
+    stage.addEventListener('dblclick', (e) => { if (e.target.closest('input,button,[data-sheet],.tap')) return; const p = stage.getBoundingClientRect(); burst(e.clientX - p.left, e.clientY - p.top); });
     const msgs = [['rara.p', 'Rin cantik bangett'], ['dimas.a', 'hadir dari Bandung!'], ['salsa.m', 'nggak sabar Sabtu 😭']];
     let k = 0;
     const iv = setInterval(() => { const m = msgs[k++ % msgs.length]; addBubble(root, `<b>${m[0]}</b>${m[1]}`); }, 4000);

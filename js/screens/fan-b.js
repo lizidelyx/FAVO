@@ -391,25 +391,26 @@
     </div>
     <div class="row g16"><span class="row g6 cap tap" data-like>${icon('heart', 20)}<span>2,4 rb</span></span><span class="row g6 cap tap" data-toast="Komentar dibuka">${icon('message', 20)}128</span></div>`);
   const fmtT = (s) => Math.floor(s / 60) + ':' + pad(s % 60);
+  const VG = () => { const n = (F.store && F.store.s.viewGroup) || D.group.name; const g = F.store ? F.store.group(n) : D.groups[0]; return { name: n, color: g.color, type: g.type }; };
   F.screen('f09a', {
     title: '09a Profil Idol', group: 'fan',
-    raw: () => `
+    raw: () => { const G = VG(); const fol = F.store ? F.store.isFollowing(G.name) : true; return `
       <div class="content nopad" style="gap:0">
-        <div style="background:var(--pink);height:190px;position:relative;flex:none">
+        <div style="background:var(--${G.color});height:190px;position:relative;flex:none">
           ${F.statusbar()}
           <div class="row between" style="padding:0 20px;position:relative;z-index:2">${ib('arrow-left', { back: true })}${ib('share', { toast: 'Tautan profil disalin' })}</div>
           <div style="position:absolute;left:52px;top:58px">${mascot('cream', 70)}</div>
           <div style="position:absolute;left:182px;top:118px">${mascot('mint', 34)}</div>
           <div style="position:absolute;right:52px;top:92px">${mascot('yellow', 54)}</div>
-          <span class="avatar" style="position:absolute;left:20px;bottom:-46px;width:96px;height:96px;background:var(--pink);border:5px solid var(--cream)">${mascot('cream', 60)}</span>
+          <span class="avatar" style="position:absolute;left:20px;bottom:-46px;width:96px;height:96px;background:var(--${G.color});border:5px solid var(--cream)">${mascot('cream', 60)}</span>
         </div>
         <div class="col g16" style="padding:58px 20px 24px">
           <div class="col g2">
-            <div class="row g6"><span class="h1">${D.group.name}</span>${icon('verified', 22)}</div>
-            <span class="cap muted" style="font-weight:400">Idol Group · Jakarta · 8 member</span>
+            <div class="row g6"><span class="h1">${G.name}</span>${icon('verified', 22)}</div>
+            <span class="cap muted" style="font-weight:400">${G.type} · Jakarta${G.type === 'Penyanyi' ? '' : ' · 8 member'}</span>
             <span class="body"><b>${D.group.followers}</b> <span class="muted">pengikut</span> · <b>${D.group.posts}</b> <span class="muted">postingan</span></span>
           </div>
-          <div class="row g10"><button class="btn secondary sm" data-sheet="follow" style="flex:1;min-height:46px">${icon('check', 18)}Mengikuti${icon('chevron-down', 18)}</button>${F.ib('bell', { attrs: 'data-bell' })}</div>
+          <div class="row g10">${fol ? `<button class="btn secondary sm" data-sheet="follow" style="flex:1;min-height:46px">${icon('check', 18)}Mengikuti${icon('chevron-down', 18)}</button>` : `<button class="btn primary sm" data-follow-now style="flex:1;min-height:46px">${icon('plus', 18)}Ikuti</button>`}${F.ib('bell', { attrs: 'data-bell' })}</div>
           ${card(`<span class="row g6 lab">${icon('pinned', 14)}Disematkan</span><span class="bs" style="font-size:15px">Weekend Stage 29 Nov! Pemesanan tiket cheki sudah dibuka di Shop. Batas 5 tiket per orang ya~</span><div class="row between"><span class="cap" style="font-weight:400">Chika Idol · 2 hari lalu</span>${chip('Pesan cheki', 'ink', 's', 'data-go="f11a" style="cursor:pointer"')}</div>`, { bg: 'yellow', flat: true, style: 'gap:8px' })}
           <div class="row g10">
             ${card(`${cic('megaphone', 'pink', 36, 18)}<div class="col g0"><span class="bs">Channel</span><span class="cap muted" style="font-weight:400">3,4 rb anggota</span></div>`, { row: true, go: 'f27', cls: 'grow', style: 'align-items:center;padding:12px;gap:10px' })}
@@ -430,8 +431,9 @@
           ${idolPost({ name: 'Aya', c: 'pink', time: '23 Nov, 23.52', text: 'Pulang latihan, makan, tidur sebentar, terus bangun lagi. Sampai ketemu Sabtu ya!', a: 'pink', b: 'yellow', d: 'mint' })}
           ${idolPost({ name: 'Rin', c: 'mint', time: '23 Nov, 20.10', text: 'Kostum baru untuk Weekend Stage sudah jadi~', a: 'blue', b: 'pink', d: 'yellow' })}
         </div>
-      </div>`,
+      </div>`; },
     mount: (root) => {
+      const fn = root.querySelector('[data-follow-now]'); if (fn) fn.addEventListener('click', () => { const n = VG().name; F.store.toggleFollow(n); F.toast('Kamu mengikuti ' + n); F.go('f09a', true); });
       let cur = 42, playing = true; const DUR = 208;
       const prog = root.querySelector('[data-prog]'), curEl = root.querySelector('[data-cur]'), play = root.querySelector('[data-play]');
       const draw = () => { prog.style.width = (cur / DUR) * 100 + '%'; curEl.textContent = fmtT(cur); };

@@ -12,7 +12,13 @@
      def = { title, group:'fan'|'mgr', nav:'fan'|'mgr'|null, active:'Beranda',
              body:()=>html, bottom:()=>html, raw:()=>html (layar penuh custom),
              dark:false, contentClass:'', mount:(root)=>cleanupFn, sheets:{nama:()=>html} } */
-  F.screen = function (id, def) { F.screens[id] = def; F.order.push(id); };
+  F.screen = function (id, def) {
+    if (!F.screens[id]) {
+      const at = def.after ? F.order.indexOf(def.after) : -1;
+      if (at >= 0) F.order.splice(at + 1, 0, id); else F.order.push(id);
+    }
+    F.screens[id] = def;
+  };
 
   const esc = (s) => String(s);
   F.esc = esc;
