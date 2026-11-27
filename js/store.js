@@ -11,10 +11,10 @@
 
   /* Katalog produk merch */
   F.products = {
-    pc: { id: 'pc', name: 'Photocard Set Vol.2', group: 'Chika Idol', gc: 'pink', bg: 'pink', price: 85000, max: 2, chip: ['Pre-order', 'yellow'], chip2: ['Edisi terbatas', 'blue'], sub: 'isi 8 kartu + 1 acak', ship: 'Estimasi kirim 15–20 Des 2026', variants: null, sold: '188 / 200 terjual' },
-    ls: { id: 'ls', name: 'Light Stick v2', group: 'Lumina 7', gc: 'mint', bg: 'mint', price: 250000, max: 2, chip: ['Pre-order', 'yellow'], chip2: ['Edisi terbatas', 'blue'], sub: 'baterai AAA ×3, mode warna 7', ship: 'Estimasi kirim Jan 2027', variants: null, sold: '92 / 150 terjual' },
-    vn: { id: 'vn', name: 'Vinyl “Senja Kala”', group: 'Band Senja', gc: 'blue', bg: 'blue', price: 320000, max: 3, chip: ['PO', 'yellow'], chip2: null, sub: 'piringan hitam 12 inci', ship: 'Estimasi kirim Feb 2027', variants: null, sold: '41 / 100 terjual' },
-    ts: { id: 'ts', name: 'T-shirt Tour 2026', group: 'Chika Idol', gc: 'pink', bg: 'yellow', price: 150000, max: 5, chip: ['PO · 5 hari', 'yellow'], chip2: null, sub: 'katun combed 24s', ship: 'Estimasi kirim 10–15 Jan 2027', variants: [['S', 150000], ['M', 150000], ['L', 150000], ['XL', 160000], ['XXL', 170000]], sold: '64 / 120 terjual' },
+    pc: { id: 'pc', name: 'Photocard Set Vol.2', group: 'Amai Monogatari', gc: 'pink', bg: 'pink', price: 85000, max: 2, chip: ['Pre-order', 'yellow'], chip2: ['Edisi terbatas', 'blue'], sub: 'isi 8 kartu + 1 acak', ship: 'Estimasi kirim 15–20 Des 2026', variants: null, sold: '188 / 200 terjual' },
+    ls: { id: 'ls', name: 'Light Stick v2', group: 'Yume Palette', gc: 'mint', bg: 'mint', price: 250000, max: 2, chip: ['Pre-order', 'yellow'], chip2: ['Edisi terbatas', 'blue'], sub: 'baterai AAA ×3, mode warna 7', ship: 'Estimasi kirim Jan 2027', variants: null, sold: '92 / 150 terjual' },
+    vn: { id: 'vn', name: 'Vinyl “Senja Kala”', group: 'Reality Club', gc: 'blue', bg: 'blue', price: 320000, max: 3, chip: ['PO', 'yellow'], chip2: null, sub: 'piringan hitam 12 inci', ship: 'Estimasi kirim Feb 2027', variants: null, sold: '41 / 100 terjual' },
+    ts: { id: 'ts', name: 'T-shirt Tour 2026', group: 'Amai Monogatari', gc: 'pink', bg: 'yellow', price: 150000, max: 5, chip: ['PO · 5 hari', 'yellow'], chip2: null, sub: 'katun combed 24s', ship: 'Estimasi kirim 10–15 Jan 2027', variants: [['S', 150000], ['M', 150000], ['L', 150000], ['XL', 160000], ['XXL', 170000]], sold: '64 / 120 terjual' },
   };
 
   const blank = () => ({ cart: [], tickets: [], saldo: 0, following: [], liked: {}, comments: {}, checkout: null, viewGroup: null, product: 'pc', seq: 1, nextQueue: 24 });
@@ -23,16 +23,18 @@
 
   /* ?reset → mulai dari data kosong; ?demo → isi contoh tiket & saldo (setiap kali link dibuka) */
   if (/[?&]reset\b/.test(location.search)) s = blank();
+  if (/[?&]harih\b/.test(location.search)) s.dayH = true;
+  if (/[?&]po\b/.test(location.search)) s.dayH = false;
   const demo = /[?&]demo\b/.test(location.search);
   if (demo) {
     s = blank();
     s.demoSeeded = true;
     s.saldo = 73000;
-    s.following = ['Chika Idol', 'Lumina 7', 'Band Senja'];
+    s.following = ['Amai Monogatari', 'Yume Palette', 'Reality Club'];
     s.tickets = [
-      { id: 't1', kind: 'cheki', event: 'Weekend Stage', group: 'Chika Idol', date: 'Sab, 29 Nov', venue: 'GOR Bulungan', member: 'Aya', color: 'pink', qty: 2, status: 'belum' },
-      { id: 't2', kind: 'cheki', event: 'Weekend Stage', group: 'Chika Idol', date: 'Sab, 29 Nov', venue: 'GOR Bulungan', member: 'Rin', color: 'mint', qty: 1, status: 'belum' },
-      { id: 't3', kind: 'entry', event: '3rd Anniversary Live', group: 'Chika Idol', date: 'Min, 14 Des', venue: 'Live house Kemang', member: 'Reguler', color: 'blue', qty: 1, status: 'belum' },
+      { id: 't1', kind: 'cheki', event: 'Weekend Stage', group: 'Amai Monogatari', date: 'Sab, 29 Nov', venue: 'GOR Bulungan', member: 'Lissa', color: 'pink', qty: 2, status: 'belum' },
+      { id: 't2', kind: 'cheki', event: 'Weekend Stage', group: 'Amai Monogatari', date: 'Sab, 29 Nov', venue: 'GOR Bulungan', member: 'Velyne', color: 'mint', qty: 1, status: 'belum' },
+      { id: 't3', kind: 'entry', event: '3rd Anniversary Live', group: 'Amai Monogatari', date: 'Min, 14 Des', venue: 'Live house Kemang', member: 'Reguler', color: 'blue', qty: 1, status: 'belum' },
     ];
   }
 
@@ -89,7 +91,7 @@
       return ts;
     },
     addOts(items) {
-      items.forEach((i) => s.tickets.push({ id: 't' + s.seq++, kind: 'cheki', event: 'Weekend Stage', group: 'Chika Idol', date: 'Sab, 29 Nov', venue: 'GOR Bulungan', member: i.member, color: i.color, qty: i.qty, status: 'antre', ots: true, queue: 'A-0' + String(s.nextQueue++).padStart(2, '0') }));
+      items.forEach((i) => s.tickets.push({ id: 't' + s.seq++, kind: 'cheki', event: 'Weekend Stage', group: 'Amai Monogatari', date: 'Sab, 29 Nov', venue: 'GOR Bulungan', member: i.member, color: i.color, qty: i.qty, status: 'antre', ots: true, queue: 'A-0' + String(s.nextQueue++).padStart(2, '0') }));
       save();
     },
     isFollowing(n) { return s.following.includes(n); },

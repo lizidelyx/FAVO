@@ -2,28 +2,30 @@
 (function () {
   const F = window.FAVO;
   F.data = {
-    group: { name: 'Chika Idol', city: 'Jakarta', followers: '12,4 rb', posts: 320, color: 'pink' },
+    group: { name: 'Amai Monogatari', city: 'Jakarta', followers: '12,4 rb', posts: 320, color: 'pink' },
     members: [
-      { name: 'Aya', role: 'Leader · Vokal', color: 'pink', po: 35000, ots: 40000, left: 18 },
-      { name: 'Rin', role: 'Center · Dance', color: 'mint', po: 35000, ots: 40000, left: 25 },
-      { name: 'Mei', role: 'Vokal', color: 'blue', po: 40000, ots: 45000, left: 9 },
-      { name: 'Sora', role: 'Rap · Termuda', color: 'yellow', po: 35000, ots: 40000, left: 0 },
+      { name: 'Lissa', role: 'Leader · Vokal', color: 'pink', po: 35000, ots: 40000, left: 18 },
+      { name: 'Velyne', role: 'Center · Dance', color: 'mint', po: 35000, ots: 40000, left: 25 },
+      { name: 'Prew', role: 'Vokal', color: 'blue', po: 40000, ots: 45000, left: 9 },
+      { name: 'Ai', role: 'Rap · Termuda', color: 'yellow', po: 35000, ots: 40000, left: 0 },
+      { name: 'Debo', role: 'Dance · Vokal', color: 'pink', po: 35000, ots: 40000, left: 14 },
     ],
     groupCheki: { po: 120000, ots: 135000 },
     groups: [
-      { name: 'Chika Idol', color: 'pink', type: 'Idol Group' },
-      { name: 'Lumina 7', color: 'mint', type: 'Idol Group' },
-      { name: 'Band Senja', color: 'blue', type: 'Band' },
-      { name: 'Kirana', color: 'yellow', type: 'Penyanyi' },
-      { name: 'Sora Nada', color: 'pink', type: 'Idol Group' },
-      { name: 'Mirai Cheer', color: 'yellow', type: 'Idol Group' },
-      { name: 'Yume', color: 'mint', type: 'Idol Group' },
-      { name: 'Hoshi', color: 'blue', type: 'Idol Group' },
-      { name: 'Melo', color: 'yellow', type: 'Idol Group' },
+      { name: 'Amai Monogatari', color: 'pink', type: 'Idol Group', members: ['Lissa', 'Velyne', 'Prew', 'Ai', 'Debo'] },
+      { name: 'Yume Palette', color: 'mint', type: 'Idol Group', members: ['Eiri', 'Yola', 'Arisu', 'Tara'] },
+      { name: 'Kohi Sekai', color: 'yellow', type: 'Idol Group', members: ['Dea', 'Faatin', 'Vinci'] },
+      { name: 'Crescendo', color: 'blue', type: 'Idol Group', members: ['Cilla', 'Liza', 'Riri', 'Luyi'] },
+      { name: 'Naykilla', color: 'pink', type: 'Penyanyi' },
+      { name: 'Idgitaf', color: 'yellow', type: 'Penyanyi' },
+      { name: 'NPD', color: 'mint', type: 'Penyanyi' },
+      { name: 'Reality Club', color: 'blue', type: 'Band' },
+      { name: 'Lomba Sihir', color: 'yellow', type: 'Band' },
+      { name: 'Efek Rumah Kaca', color: 'mint', type: 'Band' },
     ],
     event: { name: 'Weekend Stage', date: 'Sab, 29 Nov', venue: 'GOR Bulungan, Jakarta', booth: 'Booth B3', ds: '13.30–15.30', checkin: '13.15' },
-    fan: { name: 'Raka Pratama', handle: '@rakapratama', since: 2024, oshi: 'Aya · Chika Idol' },
+    fan: { name: 'Raka Pratama', handle: '@rakapratama', since: 2024, oshi: 'Lissa · Amai Monogatari' },
   };
   /* Status sederhana yang bertahan selama sesi (mis. jumlah keranjang) */
-  F.state = { cart: 3, following: ['Chika Idol', 'Lumina 7', 'Band Senja'] };
+  F.state = { cart: 3, following: ['Amai Monogatari', 'Yume Palette', 'Reality Club'] };
 })();

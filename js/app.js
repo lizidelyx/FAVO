@@ -41,7 +41,7 @@
   F.go = go;
   F.back = function () {
     if (history.length > 1 && F._navCount > 0) { F._navCount--; history.back(); }
-    else go(START[groupOf(current)] || 'f01');
+    else go(groupOf(current) === 'mgr' ? 'm1' : 'f04');
   };
   F._navCount = 0;
 

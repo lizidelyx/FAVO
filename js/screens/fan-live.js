@@ -151,7 +151,7 @@
   /* =========================================================
      04s Cari Artis
      ========================================================= */
-  const FOLLOWERS = { 'Chika Idol': '12,4 rb', 'Lumina 7': '9,8 rb', 'Band Senja': '21 rb', Kirana: '6,1 rb', 'Sora Nada': '3,2 rb', 'Mirai Cheer': '2,7 rb', Yume: '4,4 rb', Hoshi: '1,9 rb', Melo: '5,5 rb' };
+  const FOLLOWERS = { 'Amai Monogatari': '12,4 rb', 'Yume Palette': '9,8 rb', 'Reality Club': '21 rb', Naykilla: '6,1 rb', 'Kohi Sekai': '3,2 rb', 'Crescendo': '2,7 rb', Idgitaf: '4,4 rb', NPD: '1,9 rb', 'Lomba Sihir': '5,5 rb', 'Efek Rumah Kaca': '48 rb' };
   const resultRow = (g) => {
     const on = S.isFollowing(g.name);
     return `<div class="row g12 tap" data-artist="${g.name}" data-type="${g.type}" style="padding:10px 0">${avatar(g.color, 48)}<div class="col g0 grow" style="min-width:0"><span class="row g6 bs">${g.name}${icon('verified', 16)}</span><span class="cap muted" style="font-weight:400">${g.type} · ${FOLLOWERS[g.name] || '1 rb'} pengikut</span></div>${chip(on ? 'Mengikuti' : 'Ikuti', on ? 'white' : 'ink', 's', `data-fol="${g.name}" style="cursor:pointer;padding:6px 12px"`)}</div>`;
@@ -163,7 +163,7 @@
       <div class="row g6" style="overflow-x:auto;scrollbar-width:none">${['Semua', 'Idol Group', 'Penyanyi', 'Band'].map((c, i) => chip(c, i ? 'white' : 'ink', 's', `data-group="scat" data-cat="${c}" style="cursor:pointer"`)).join('')}</div>
       <div data-recent class="col g10">
         ${sh('Pencarian terakhir')}
-        <div class="row g6 wrap">${['Lumina 7', 'Kirana', 'Band Senja'].map((n) => chip(icon('clock', 12) + ' ' + n, 'white', 's', `data-recent-q="${n}" style="cursor:pointer"`)).join('')}</div>
+        <div class="row g6 wrap">${['Yume Palette', 'Naykilla', 'Reality Club'].map((n) => chip(icon('clock', 12) + ' ' + n, 'white', 's', `data-recent-q="${n}" style="cursor:pointer"`)).join('')}</div>
       </div>
       <div class="col g0">
         <div class="lab" data-res-title style="margin-bottom:4px">Populer di FAVO</div>
@@ -251,34 +251,74 @@
   });
 
   /* =========================================================
-     11a / 11c — masukkan ke keranjang atau pesan langsung
+     11a Pesan tiket cheki (PO atau OTS di hari H) · 11c tiket acara
      ========================================================= */
   const EV = {
     f11a: { event: 'Weekend Stage', date: 'Sab, 29 Nov', venue: 'GOR Bulungan', kind: 'cheki' },
     f11c: { event: '3rd Anniversary Live', date: 'Min, 14 Des', venue: 'Live house Kemang', kind: 'entry' },
   };
+  const OTS_LEFT = { Lissa: 2, Velyne: 9, Prew: 4, Ai: 0, Debo: 6 };
+  const evHead = (bg, t, s2) => card(`${art(bg, 56, 56, 36, 'cream', 14)}<div class="col g2 grow"><div class="bs">${t}</div><div class="cap muted" style="font-weight:400">${s2}</div></div>`, { row: true, style: 'align-items:center;gap:12px' });
+  const memList = (ots) => card(D.members.map((m, i) => {
+    const left = ots ? OTS_LEFT[m.name] : m.left, price = ots ? m.ots : m.po;
+    return `${i ? F.hr() : ''}<div class="row g12" style="padding:12px 0;${left ? '' : 'opacity:.55'}">${avatar(m.color, 44)}
+      <div class="col g0 grow"><span class="bs">${m.name}</span><span class="cap"><b style="font-weight:600">${F.rp(price)}</b> <span class="${left ? 'muted' : 'danger'}" style="font-weight:400">· ${left ? 'Sisa ' + left : 'Habis'}</span></span></div>
+      ${left ? stepper(0, { price, key: m.name, max: Math.min(left, 10) }) : chip('Habis', 'white', 's', 'style="color:var(--muted)"')}</div>`;
+  }).join(''), { style: 'gap:0;padding:4px 16px' });
+  const groupRow = (ots) => {
+    const n = D.members.length, price = ots ? D.groupCheki.ots : D.groupCheki.po;
+    return `<div class="card bg-yellow row" style="border:0;align-items:center;gap:12px">
+      <span class="row" style="gap:0">${D.members.slice(0, 3).map((m, i) => `<span style="margin-left:${i ? -14 : 0}px;border:2px solid #fff;border-radius:50%;display:inline-flex">${avatar(m.color, 30)}</span>`).join('')}<span class="cic" style="width:34px;height:34px;margin-left:-14px;background:var(--ink);color:#fff;font-size:12px;font-weight:800;border:2px solid #fff">+${n - 3}</span></span>
+      <div class="col g0 grow"><span class="bs">Cheki grup</span><span class="cap muted" style="font-weight:400">${F.rp(price)} · ${n} member</span></div>
+      ${stepper(0, { price, key: 'Grup', max: 5 })}</div>`;
+  };
+  const sumBar = () => bottom(`<div class="row between"><span class="body muted" data-fsum>Belum ada tiket dipilih</span><span class="h3" data-total>Rp0</span></div>` + bbRow(`<button class="btn secondary" data-addcart data-need-qty disabled>${icon('cart-plus', 20)}Keranjang</button>` + btn('Pesan sekarang', { grow: true, attrs: 'data-buynow data-need-qty disabled' })));
+  const sumText = (root, unit) => {
+    const it = [...root.querySelectorAll('[data-stepper][data-key]')].map((s2) => [s2.dataset.key, +s2.querySelector('.val').textContent]).filter((x) => x[1] > 0);
+    const n = it.reduce((a, x) => a + x[1], 0);
+    root.querySelector('[data-fsum]').textContent = n ? `${n} ${unit} · ${it.map(([k, q]) => `${k} ${q}`).join(', ')}` : 'Belum ada tiket dipilih';
+  };
+
+  F.screen('f11a', {
+    title: '11a Pesan Tiket Cheki (PO / OTS hari H)', group: 'fan',
+    body: () => {
+      const ots = !!st().dayH;
+      return `
+      ${topCart('Pesan tiket cheki')}
+      ${evHead('blue', 'Weekend Stage · Amai Monogatari', 'Sab, 29 Nov · GOR Bulungan')}
+      ${ots
+        ? `<div class="card bg-yellow row" style="border:0;align-items:center;gap:10px;padding:12px 14px">${chip('Hari ini', 'ink', 's')}<span class="cap" style="font-weight:600">Penjualan OTS dibuka. PO sudah ditutup, jadi berlaku harga OTS.</span></div>`
+        : `<div class="card row" style="align-items:center;gap:10px;padding:12px 14px">${icon('clock', 18)}<span class="cap" style="font-weight:400"><b>Harga PO</b> sampai 28 Nov, 20.00. Jika kuota masih ada, <b>OTS</b> dibuka di hari acara (mulai Rp40.000).</span></div>`}
+      ${sh(ots ? 'Pilih member · harga OTS' : 'Pilih member & jumlah')}
+      ${memList(ots)}
+      ${sh('Cheki grup')}
+      ${groupRow(ots)}
+      ${hint('Harga diatur grup. Tiap member punya 1 QR. Nomor antrean didapat saat kamu check-in di booth pada hari acara.')}`;
+    },
+    bottom: sumBar,
+    onChange: (root) => sumText(root, 'tiket'),
+  });
+
   ['f11a', 'f11c'].forEach((id) => {
     const b = F.screens[id]; const ev = EV[id];
-    const items = (root) => [...root.querySelectorAll('[data-stepper][data-key]')].map((s) => {
-      const k = s.dataset.key, q = +s.querySelector('.val').textContent, price = +s.dataset.price;
-      const m = D.members.find((x) => x.name === k);
-      const isEntry = ev.kind === 'entry';
+    const items = (root) => [...root.querySelectorAll('[data-stepper][data-key]')].map((s2) => {
+      const k = s2.dataset.key, q = +s2.querySelector('.val').textContent, price = +s2.dataset.price;
+      const m = D.members.find((x) => x.name === k), isEntry = ev.kind === 'entry', ots = !isEntry && !!st().dayH;
       return q > 0 && {
-        key: `${ev.kind}:${ev.event}:${k}`, kind: ev.kind, name: isEntry ? `Tiket ${k}` : k === 'Grup' ? 'Cheki grup' : `Cheki · ${k}`,
-        sub: `${ev.event} · ${ev.date}`, price, qty: q, max: 10, bg: isEntry ? 'blue' : m ? m.color : 'yellow',
-        group: 'Chika Idol', gc: 'pink', member: k, event: ev.event, date: ev.date, venue: ev.venue,
+        key: `${ev.kind}:${ev.event}:${k}${ots ? ':ots' : ''}`, kind: ev.kind, name: isEntry ? `Tiket ${k}` : k === 'Grup' ? 'Cheki grup' : `Cheki · ${k}`,
+        sub: `${ev.event} · ${ev.date}${ots ? ' · OTS' : ''}`, price, qty: q, max: 10, bg: isEntry ? 'blue' : m ? m.color : 'yellow',
+        group: 'Amai Monogatari', gc: 'pink', member: k, event: ev.event, date: ev.date, venue: ev.venue, ots,
       };
     }).filter(Boolean);
     F.screen(id, Object.assign({}, b, {
-      bottom: () => bottom(`<div class="row between"><span class="body muted" data-fsum></span><span class="h3" data-total></span></div>` + bbRow(`<button class="btn secondary" data-addcart data-need-qty>${icon('cart-plus', 20)}Keranjang</button>` + btn('Pesan sekarang', { grow: true, attrs: 'data-buynow data-need-qty' }))),
+      bottom: id === 'f11a' ? b.bottom : sumBar,
       mount: (root) => {
-        const c = b.mount && b.mount(root);
-        const tb = root.querySelector('.content .topbar');
-        if (tb) tb.outerHTML = topCart(id === 'f11a' ? 'Pesan tiket cheki' : 'Pesan tiket acara');
+        if (id === 'f11c') { const tb = root.querySelector('.content .topbar'); if (tb) tb.outerHTML = topCart('Pesan tiket acara'); }
+        sumText(root, 'tiket');
         root.querySelector('[data-addcart]').addEventListener('click', () => { items(root).forEach((i) => S.addCart(i)); refreshBadge(root); F.toast('Tiket ditambahkan ke keranjang'); });
         root.querySelector('[data-buynow]').addEventListener('click', () => { S.startCheckout(items(root).map((i, n) => Object.assign({ id: 'd' + n }, i)), 'direct'); F._navCount++; F.go('f13'); });
-        return c;
       },
+      onChange: (root) => sumText(root, 'tiket'),
     }));
   });
 
@@ -435,13 +475,14 @@
       if (!events.length) return `${head}
         <div class="col g10" style="align-items:center;text-align:center;margin-top:50px">${mascot('pink', 110)}<div class="h2" style="margin-top:8px">Belum ada tiket</div><div class="body muted">Tiket cheki dan tiket acara yang kamu beli akan muncul di sini, lengkap dengan QR per member.</div></div>
         ${btn('Lihat cheki & acara', { full: true, go: 'f08' })}
-        ${F.listItem('qr', 'yellow', 'Sudah di lokasi acara?', 'Pindai QR booth untuk beli tiket OTS', { go: 'f22b' })}`;
+        ${hint('Di hari acara, tiket OTS (on the spot) juga dibeli dari halaman yang sama, selama grup membukanya.')}`;
       return head + events.map((e) => {
         const ts = g[e], t0 = ts[0];
         if (t0.kind === 'entry') return card(`<div class="row between top"><div class="col g0"><span class="h3">${e} · ${t0.group}</span><span class="cap muted">${t0.date} · ${t0.venue}</span></div>${chip('Tiket masuk', 'blue', 's')}</div><div class="hr"></div>${ts.map((t) => `<div class="row g12">${cic('ticket', 'blue', 40, 20)}<div class="col g0 grow"><span class="bs" style="font-size:15px">${t.member} · ${t.qty} orang</span><span class="cap muted">Dipindai di pintu masuk</span></div>${chip('Lihat QR', 'white', 's', 'data-go="f22d" style="cursor:pointer;padding:5px 10px"')}</div>`).join('')}`);
         const antre = ts.find((t) => t.status === 'antre'), belum = ts.some((t) => t.status === 'belum');
+        ts.forEach((t) => { if (t.status === 'selesai') t.queue = t.queue || '—'; });
         return card(`<div class="row between top"><div class="col g0"><span class="h3">${e} · ${t0.group}</span><span class="cap muted">${t0.date} · ${t0.venue}</span></div>${antre ? chip('Antre ' + antre.queue, 'mint', 's') : chip('Belum check-in', 'yellow', 's')}</div><div class="hr"></div>
-          ${ts.map((t) => `<div class="row g12">${avatar(t.color, 40)}<div class="col g0 grow"><span class="bs" style="font-size:15px">${t.member === 'Grup' ? 'Cheki grup' : t.member} · ${t.qty} tiket${t.ots ? ' (OTS)' : ''}</span><span class="cap muted">${t.status === 'antre' ? 'Nomor ' + t.queue : '1 QR untuk semua tiket ' + t.member}</span></div>${chip(t.status === 'antre' ? 'Lihat antrean' : 'Lihat QR', t.status === 'antre' ? 'mint' : 'white', 's', `data-go="${t.status === 'antre' ? 'f23' : 'f22'}" data-mem="${t.member}" style="cursor:pointer;padding:5px 10px"`)}</div>`).join('')}
+          ${ts.map((t) => `<div class="row g12">${avatar(t.color, 40)}<div class="col g0 grow"><span class="bs" style="font-size:15px">${t.member === 'Grup' ? 'Cheki grup' : t.member} · ${t.qty} tiket${t.ots ? ' (OTS)' : ''}</span><span class="cap muted">${t.status === 'selesai' ? 'Sesi cheki selesai' : t.status === 'antre' ? 'Nomor ' + t.queue : '1 QR untuk semua tiket ' + t.member}</span></div>${t.status === 'selesai' ? chip('Beri ulasan', 'yellow', 's', 'data-go="f20b" style="cursor:pointer;padding:5px 10px"') : chip(t.status === 'antre' ? 'Lihat antrean' : 'Lihat QR', t.status === 'antre' ? 'mint' : 'white', 's', `data-go="${t.status === 'antre' ? 'f23' : 'f22'}" data-mem="${t.member}" style="cursor:pointer;padding:5px 10px"`)}</div>`).join('')}
           ${belum ? btn('Check-in di booth', { full: true, go: 'f22b' }) : ''}`);
       }).join('') + F.listItem('pin', 'mint', 'Denah booth & alur check-in', 'Check-in → antre → QR dipindai → foto', { go: 'f08b' });
     },
@@ -469,7 +510,19 @@
           </div>
         </div>
       </div>
-      ${note(sel.queue ? 'Saat nomormu dipanggil, tunjukkan QR ini ke staf untuk dipindai.' : 'QR ini dipindai staf saat giliranmu tiba. Check-in dulu di booth untuk mendapat nomor antrean.', 'yellow', 'qr')}`;
+      ${note(sel.queue ? 'Saat nomormu dipanggil, tunjukkan QR ini ke staf untuk dipindai.' : 'QR ini dipindai staf saat giliranmu tiba. Check-in dulu di booth untuk mendapat nomor antrean.', 'yellow', 'qr')}
+      ${sel.queue ? `<span class="cap center tap" data-simscan style="text-decoration:underline;font-weight:400">Simulasikan QR dipindai staf</span>` : ''}`;
+    },
+    mount: (root) => {
+      const sim = root.querySelector('[data-simscan]'); if (!sim) return;
+      const done = () => {
+        const sel = S.chekiTickets().find((t) => t.member === st().selMember) || S.chekiTickets()[0];
+        if (sel) { sel.status = 'selesai'; S.save(); }
+        F.toast('QR dipindai · selamat menikmati sesi cheki!');
+        setTimeout(() => { F._navCount++; F.go('f20b'); }, 1300);
+      };
+      sim.addEventListener('click', done);
+      root.querySelector('[data-qr]').addEventListener('click', done);
     },
     bottom: () => { const ts = S.chekiTickets(); return ts.length && ts.some((t) => t.status === 'belum') ? bottom(btn('Check-in di booth', { full: true, go: 'f22b' })) : ''; },
     onSelect: (g, t) => { if (g === 'mem') { st().selMember = t.dataset.m; S.save(); F.go('f22', true); } },
@@ -489,8 +542,8 @@
           const t = (done[0] || all[0]);
           ok.innerHTML = card(`${cic('check', 'white', 40, 20)}<div class="col g0"><span class="bs">Check-in berhasil · 13.05</span><span class="cap">Nomor antreanmu ${t.queue} (${t.member})</span></div>`, { row: true, bg: 'mint', style: 'align-items:center;border:0' });
         } else {
-          ok.innerHTML = card(`${cic('alert', 'white', 40, 20)}<div class="col g0"><span class="bs">Kamu belum punya tiket di event ini</span><span class="cap">Beli tiket OTS di bawah untuk langsung masuk antrean.</span></div>`, { row: true, bg: 'yellow', style: 'align-items:center;border:0' });
-          const btnA = root.querySelector('.bottombar .btn'); if (btnA) { btnA.textContent = 'Beli tiket OTS'; btnA.dataset.go = 'f22c'; }
+          ok.innerHTML = card(`${cic('alert', 'white', 40, 20)}<div class="col g0"><span class="bs">Belum ada tiket untuk event ini</span><span class="cap">Check-in hanya untuk pemilik tiket. Beli tiket cheki dulu; di hari acara tersedia harga OTS.</span></div>`, { row: true, bg: 'yellow', style: 'align-items:center;border:0' });
+          const btnA = root.querySelector('.bottombar .btn'); if (btnA) { btnA.textContent = 'Beli tiket cheki'; btnA.dataset.go = 'f11a'; }
         }
         ok.classList.remove('hidden');
       };
@@ -499,22 +552,8 @@
     },
   }));
 
-  const b22c = F.screens.f22c;
-  F.screen('f22c', Object.assign({}, b22c, {
-    mount: (root) => {
-      b22c.mount && b22c.mount(root);
-      const pay = root.querySelector('[data-pay]');
-      pay.removeAttribute('data-go'); pay.removeAttribute('data-toast');
-      pay.addEventListener('click', () => {
-        const items = [...root.querySelectorAll('[data-stepper][data-key]')].map((s) => { const m = D.members.find((x) => x.name === s.dataset.key); return { member: s.dataset.key, qty: +s.querySelector('.val').textContent, color: m ? m.color : 'yellow' }; }).filter((i) => i.qty);
-        if (!items.length) return;
-        S.addOts(items);
-        const q = st().tickets[st().tickets.length - 1].queue;
-        F.toast('Pembayaran berhasil · nomor antrean ' + q);
-        setTimeout(() => { F._navCount++; F.go('f23'); }, 400);
-      });
-    },
-  }));
+  /* OTS tidak lagi punya layar sendiri: dibeli lewat 11a saat hari H */
+  delete F.screens.f22c; F.order.splice(F.order.indexOf('f22c'), 1);
 
   /* Antrean & giliran memakai nomor dari tiket yang sudah check-in */
   const myQ = () => S.chekiTickets().find((t) => t.status === 'antre');
@@ -523,9 +562,16 @@
     F.screen(id, Object.assign({}, b, {
       body: () => {
         const q = myQ(); let h = b.body();
-        if (q) h = h.split('A-024').join(q.queue).split('Booth Aya').join('Booth ' + q.member).split('booth Aya').join('booth ' + q.member).split('QR Aya').join('QR ' + q.member);
+        if (q) h = h.split('A-024').join(q.queue).split('Booth Lissa').join('Booth ' + q.member).split('booth Lissa').join('booth ' + q.member).split('QR Lissa').join('QR ' + q.member);
         return h;
       },
     }));
+  });
+
+  /* Navbar selalu ada di layar utama (profil artis, cari, komunitas, channel) */
+  ['f09a', 'f09b', 'f09c', 'f09d', 'f09f', 'f27', 'f04s', 'fe1'].forEach((id) => {
+    const b = F.screens[id]; if (!b) return;
+    if (b.raw) { const r = b.raw; F.screen(id, Object.assign({}, b, { raw: () => r() + F.navbar('fan', 'Beranda') })); }
+    else if (!b.nav) F.screen(id, Object.assign({}, b, { nav: 'fan', active: 'Beranda' }));
   });
 })();
