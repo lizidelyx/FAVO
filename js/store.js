@@ -21,8 +21,10 @@
   let s;
   try { s = JSON.parse(sessionStorage.getItem(KEY)) || blank(); } catch (e) { s = blank(); }
 
+  /* ?reset → mulai dari data kosong; ?demo → isi contoh tiket & saldo (setiap kali link dibuka) */
+  if (/[?&]reset\b/.test(location.search)) s = blank();
   const demo = /[?&]demo\b/.test(location.search);
-  if (demo && !s.demoSeeded) {
+  if (demo) {
     s = blank();
     s.demoSeeded = true;
     s.saldo = 73000;
