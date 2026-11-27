@@ -505,7 +505,7 @@
     root.querySelector('[data-fsum]').textContent = n ? `${n} ${unit} · ${fmt(items)}` : 'Belum ada tiket dipilih';
   };
   const evHead = (bg, t, s) => card(`${art(bg, 56, 56, 36, 'cream', 14)}<div class="col g2 grow"><div class="bs">${t}</div><div class="cap muted" style="font-weight:400">${s}</div></div>`, { row: true, style: 'align-items:center;gap:12px' });
-  const init11a = { Aya: 2, Rin: 1, Mei: 0 };
+  const init11a = {};
   F.screen('f11a', {
     title: '11a Pesan Tiket Cheki', group: 'fan',
     body: () => `
@@ -539,7 +539,7 @@
       <div class="card" style="gap:0;padding:4px 16px">
         <div class="row g12" style="padding:12px 0">${cic('ticket', 'cream', 40, 20, 'var(--muted)')}<div class="col g0 grow"><span class="bs muted">Presale · Rp60.000</span><span class="cap danger" style="font-weight:400">Habis</span></div>${chip('Habis', 'white', 's')}</div>
         ${F.hr()}
-        <div class="row g12" style="padding:12px 0">${cic('ticket', 'blue', 40, 20)}<div class="col g0 grow"><span class="bs">Reguler · Rp75.000</span><span class="cap muted" style="font-weight:400">Sisa 42</span></div>${stepper(1, { price: 75000, key: 'Reguler', max: 10 })}</div>
+        <div class="row g12" style="padding:12px 0">${cic('ticket', 'blue', 40, 20)}<div class="col g0 grow"><span class="bs">Reguler · Rp75.000</span><span class="cap muted" style="font-weight:400">Sisa 42</span></div>${stepper(0, { price: 75000, key: 'Reguler', max: 10 })}</div>
         ${F.hr()}
         <div class="row g12" style="padding:12px 0">${cic('ticket', 'blue', 40, 20)}<div class="col g0 grow"><span class="bs">VIP · Rp150.000</span><span class="cap muted" style="font-weight:400">Termasuk cheki grup · sisa 6</span></div>${stepper(0, { price: 150000, key: 'VIP', max: 6 })}</div>
       </div>
