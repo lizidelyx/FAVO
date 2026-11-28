@@ -407,29 +407,29 @@
         <div class="col g16" style="padding:58px 20px 24px">
           <div class="col g2">
             <div class="row g6"><span class="h1">${G.name}</span>${icon('verified', 22)}</div>
-            <span class="cap muted" style="font-weight:400">${G.type} · Jakarta${G.type === 'Penyanyi' ? '' : ' · 5 member'}</span>
-            <span class="body"><b>${D.group.followers}</b> <span class="muted">pengikut</span> · <b>${D.group.posts}</b> <span class="muted">postingan</span></span>
+            <span class="cap muted" style="font-weight:400">${G.type} · Jakarta${G.type === 'Idol Group' ? ' · ' + (((D.groups.find((x) => x.name === G.name) || {}).members || []).length || 5) + ' member' : ''}</span>
+            <span class="body"><b>${(F.FOLLOWERS && F.FOLLOWERS[G.name]) || D.group.followers}</b> <span class="muted">pengikut</span> · <b>${G.name === D.group.name ? D.group.posts : 148}</b> <span class="muted">postingan</span></span>
           </div>
           <div class="row g10">${fol ? `<button class="btn secondary sm" data-sheet="follow" style="flex:1;min-height:46px">${icon('check', 18)}Mengikuti${icon('chevron-down', 18)}</button>` : `<button class="btn primary sm" data-follow-now style="flex:1;min-height:46px">${icon('plus', 18)}Ikuti</button>`}${F.ib('bell', { attrs: 'data-bell' })}</div>
           <div class="row g10">
             ${card(`${cic('megaphone', 'pink', 36, 18)}<div class="col g0"><span class="bs">Channel</span><span class="cap muted" style="font-weight:400">3,4 rb anggota</span></div>`, { row: true, go: 'f27', cls: 'grow', style: 'align-items:center;padding:12px;gap:10px' })}
             ${card(`${cic('users', 'mint', 36, 18)}<div class="col g0"><span class="bs">Komunitas</span><span class="cap muted" style="font-weight:400">1,2 rb anggota</span></div>`, { row: true, go: 'f09f', cls: 'grow', style: 'align-items:center;padding:12px;gap:10px' })}
           </div>
-          ${card(`<span class="lab muted">Tentang</span><span class="body">Idol group asal Jakarta yang lahir dari panggung kecil di akhir pekan. Kami tampil setiap Sabtu dan Minggu, dan selalu menunggu kalian di sesi cheki!</span><div class="row g10">${SOC.map((s) => F.ib(s, { size: 18, toast: 'Membuka tautan', attrs: 'style="width:40px;height:40px"' })).join('')}</div>`)}
+          ${card(`<span class="lab muted">Tentang</span><span class="body">${G.type === 'Penyanyi' ? 'Penyanyi asal Jakarta. Ikuti untuk kabar rilis lagu, jadwal manggung, dan merchandise resmi.' : G.type === 'Band' ? 'Band asal Jakarta. Ikuti untuk kabar rilis, jadwal tur, dan merchandise resmi.' : G.name === D.group.name ? 'Idol group asal Jakarta yang lahir dari panggung kecil di akhir pekan. Kami tampil setiap Sabtu dan Minggu, dan selalu menunggu kalian di sesi cheki!' : 'Idol group asal Jakarta. Ikuti untuk kabar tampil, sesi cheki, dan merchandise resmi.'}</span><div class="row g10">${SOC.map((s) => F.ib(s, { size: 18, toast: 'Membuka tautan', attrs: 'style="width:40px;height:40px"' })).join('')}</div>`)}
           ${card(`
             <div class="row between"><span class="lab muted">Karya</span><span class="chip ink s"><i style="width:8px;height:8px;border-radius:50%;background:#1DB954;display:block"></i>Spotify</span></div>
-            <div class="row g12">${thumb('pink', 64, 14)}<div class="col g2 grow"><span class="bs">Hanabira</span><span class="cap muted" style="font-weight:400">Amai Monogatari · Single 2025</span><div class="progress" style="height:4px;background:var(--line)"><i data-prog style="width:20%"></i></div><div class="row between cap muted" style="font-weight:400"><span data-cur>0:42</span><span>3:28</span></div></div><button class="cic" data-play style="width:44px;height:44px;background:var(--yellow)">${icon('pause', 20)}</button></div>
+            <div class="row g12">${thumb('pink', 64, 14)}<div class="col g2 grow"><span class="bs">Hanabira</span><span class="cap muted" style="font-weight:400">${G.name} · Single 2025</span><div class="progress" style="height:4px;background:var(--line)"><i data-prog style="width:20%"></i></div><div class="row between cap muted" style="font-weight:400"><span data-cur>0:42</span><span>3:28</span></div></div><button class="cic" data-play style="width:44px;height:44px;background:var(--yellow)">${icon('pause', 20)}</button></div>
             <div class="hr"></div>
             <div class="row g12">${thumb('mint', 36, 10)}<div class="col g0 grow"><span class="bs">Kirameki Days</span><span class="cap muted" style="font-weight:400">Single · 2024</span></div><span class="cic tap" data-toast="Memutar pratinjau" style="width:32px;height:32px;background:var(--cream)">${icon('play', 14)}</span></div>
             <div class="row g12">${thumb('blue', 36, 10)}<div class="col g0 grow"><span class="bs">Weekend Stage (Live)</span><span class="cap muted" style="font-weight:400">EP · 2024</span></div><span class="cic tap" data-toast="Memutar pratinjau" style="width:32px;height:32px;background:var(--cream)">${icon('play', 14)}</span></div>
             <span class="row g6 bs tap" data-toast="Membuka Spotify" style="justify-content:center">Buka di Spotify ${icon('link', 16)}</span>
             <span class="cap muted" style="font-weight:400">Pratinjau 30 detik bisa diputar langsung. Lagu penuh dibuka di Spotify/YouTube.</span>`)}
-          ${card(`<div class="row between"><span class="h3">Member (${D.members.length})</span><span class="cap muted tap" data-toast="Menampilkan semua member">Lihat semua</span></div>
+          ${G.type !== 'Idol Group' ? '' : G.name !== D.group.name ? card(`<div class="row between"><span class="h3">Member (${((D.groups.find((x) => x.name === G.name) || {}).members || []).length})</span></div>${(((D.groups.find((x) => x.name === G.name) || {}).members) || []).map((n, i) => `<div class="row g12">${avatar(['pink', 'mint', 'blue', 'yellow'][i % 4], 40)}<div class="col g0 grow"><span class="bs">${n}</span><span class="cap muted" style="font-weight:400">Member</span></div></div>`).join('')}`) : card(`<div class="row between"><span class="h3">Member (${D.members.length})</span><span class="cap muted tap" data-toast="Menampilkan semua member">Lihat semua</span></div>
             ${D.members.map((m) => `<div class="col g6" data-mem><div class="row g12 tap">${avatar(m.color, 40)}<div class="col g0 grow"><span class="bs">${m.name}</span><span class="cap muted" style="font-weight:400">${m.role}</span></div><span data-chev style="transition:transform .2s">${icon('chevron-down', 20)}</span></div><div class="cap muted hidden" data-more style="padding-left:52px;font-weight:400">Cheki PO ${F.rp(m.po)} · OTS ${F.rp(m.ots)}</div></div>`).join('')}`)}
           ${idolTabs('Postingan')}
-          ${idolPost({ pinned: true, name: 'Amai Monogatari', c: 'pink', time: '27 Nov', text: 'Weekend Stage 29 Nov! Pemesanan tiket cheki sudah dibuka di Shop. Batas 5 tiket per orang ya~', a: 'blue', b: 'yellow', d: 'pink' })}
+          ${G.name !== D.group.name ? idolPost({ pinned: true, name: G.name, c: G.color, time: '26 Nov', text: 'Terima kasih sudah mengikuti! Jadwal dan merchandise terbaru selalu kami umumkan di sini dan di Channel.', a: G.color, b: 'yellow', d: 'blue' }) : `${idolPost({ pinned: true, name: 'Amai Monogatari', c: 'pink', time: '27 Nov', text: 'Weekend Stage 29 Nov! Pemesanan tiket cheki sudah dibuka di Shop. Batas 5 tiket per orang ya~', a: 'blue', b: 'yellow', d: 'pink' })}
           ${idolPost({ name: 'Lissa', c: 'pink', time: '23 Nov, 23.52', text: 'Pulang latihan, makan, tidur sebentar, terus bangun lagi. Sampai ketemu Sabtu ya!', a: 'pink', b: 'yellow', d: 'mint' })}
-          ${idolPost({ name: 'Velyne', c: 'mint', time: '23 Nov, 20.10', text: 'Kostum baru untuk Weekend Stage sudah jadi~', a: 'blue', b: 'pink', d: 'yellow' })}
+          ${idolPost({ name: 'Velyne', c: 'mint', time: '23 Nov, 20.10', text: 'Kostum baru untuk Weekend Stage sudah jadi~', a: 'blue', b: 'pink', d: 'yellow' })}`}
         </div>
       </div>`; },
     mount: (root) => {
@@ -502,7 +502,7 @@
 
   /* ---------- 09f Komunitas Grup ---------- */
   const cPost = (o) => card(`
-    <div class="row g10">${avatar(o.c, 36)}<div class="col g0 grow"><span class="bs">${o.name}</span><span class="cap muted" style="font-weight:400">2 jam lalu</span></div>${chip(o.tag, o.tc, 's')}<span class="tap" data-sheet="report">${icon('more', 20, 'var(--muted)')}</span></div>
+    <div class="row g10">${avatar(o.c, 36)}<div class="col g0 grow"><span class="bs">${o.name}</span><span class="cap muted" style="font-weight:400">${o.time || '2 jam lalu'}</span></div>${chip(o.tag, o.tc, 's')}<span class="tap" data-sheet="report">${icon('more', 20, 'var(--muted)')}</span></div>
     <div class="body">${o.text}</div>
     ${o.img ? art(o.img, '100%', 140, 70, 'cream', 14) : ''}
     <div class="row g16"><span class="row g6 cap tap" data-like data-n="${o.l}">${icon('heart', 18)}<span>${o.l}</span></span><span class="row g6 cap">${icon('message', 18)}${o.k}</span></div>`, { attrs: `data-tag="${o.tag}"`, style: 'gap:10px' });
@@ -514,6 +514,7 @@
       ${card(`${icon('pinned', 18)}<div class="col g2"><span class="bs">Aturan komunitas</span><span class="cap" style="font-weight:400">Saling dukung, jangan tanyakan data pribadi member, dan tidak ada jual-beli tiket di luar aplikasi.</span></div>`, { row: true, bg: 'yellow', flat: true, style: 'align-items:flex-start;gap:10px' })}
       <span class="cap muted" style="font-weight:400">Topik populer · dibuat dari tagar penggemar</span>
       <div class="row wrap g6" style="margin-top:-6px">${['Semua', '#WeekendStage', '#UltahLissa', '#ChekiVelyne', '#BarengKRL'].map((l, i) => chip(l, i ? 'white' : 'ink', 's', `data-group="tag" style="cursor:pointer;padding:5px 12px"`)).join('')}</div>
+      ${((F.store && F.store.s.cposts) || []).map((p) => cPost(p)).join('')}
       ${cPost({ name: 'nadia.s', c: 'blue', tag: '#UltahLissa', tc: 'pink', text: 'Ayo patungan buket bunga untuk ulang tahun Lissa 8 Des! Target Rp600rb, sudah terkumpul Rp410rb 💐', l: 86, k: 24 })}
       ${cPost({ name: 'fajar.r', c: 'mint', tag: '#ChekiVelyne', tc: 'mint', text: 'Cheki sama Velyne tadi seru banget, dia ingat aku datang minggu lalu 🥹', img: 'pink', l: 132, k: 18 })}
       ${cPost({ name: 'bima.k', c: 'yellow', tag: '#BarengKRL', tc: 'yellow', text: 'Ada yang mau bareng naik KRL dari Depok ke GOR Bulungan Sabtu pagi?', l: 12, k: 9 })}
@@ -535,7 +536,7 @@
       <div class="row g8 wrap">${[['image', 'Foto', 'Membuka galeri'], ['ticket', 'Tautkan event', 'Pilih event untuk ditautkan'], ['', '# Tambah tagar', '']].map(([ic, l, tt]) => `<span class="chip white m tap" ${tt ? `data-toast="${tt}"` : 'data-hash'} style="padding:9px 14px">${ic ? icon(ic, 16) : ''}${l}</span>`).join('')}</div>
       ${note('Postingan tampil di komunitas, bukan di beranda grup. Komentar yang menanyakan data pribadi otomatis disembunyikan.', 'blue', 'shield')}`,
     bottom: () => bottom(btn('Kirim', { full: true, go: 'f09f', toast: 'Postingan terkirim ke komunitas' })),
-    mount: (root) => { const ta = root.querySelector('[data-text]'); root.querySelector('[data-hash]').addEventListener('click', () => { ta.value += (ta.value && !ta.value.endsWith(' ') ? ' ' : '') + '#WeekendStage '; ta.focus(); }); },
+    mount: (root) => { const ta = root.querySelector('[data-text]'); const kb = root.querySelector('.bottombar .btn'); kb.addEventListener('click', (e) => { const v = ta.value.trim(); if (!v) { e.stopPropagation(); e.preventDefault(); F.toast('Tulis postinganmu dulu'); return; } if (F.store) { const tg = (v.match(/#\w+/) || ['#Umum'])[0]; F.store.s.cposts = [{ name: 'kamu', time: 'Baru saja', c: 'yellow', tag: tg, tc: 'yellow', text: v.replace(/</g, '&lt;'), l: 0, k: 0 }].concat(F.store.s.cposts || []); F.store.save(); } }, true); root.querySelector('[data-hash]').addEventListener('click', () => { ta.value += (ta.value && !ta.value.endsWith(' ') ? ' ' : '') + '#WeekendStage '; ta.focus(); }); },
   });
 
   /* ---------- 27 Channel Broadcast ---------- */

@@ -151,7 +151,7 @@
   /* =========================================================
      04s Cari Artis
      ========================================================= */
-  const FOLLOWERS = { 'Amai Monogatari': '12,4 rb', 'Yume Palette': '9,8 rb', 'Reality Club': '21 rb', Naykilla: '6,1 rb', 'Kohi Sekai': '3,2 rb', 'Crescendo': '2,7 rb', Idgitaf: '4,4 rb', NPD: '1,9 rb', 'Lomba Sihir': '5,5 rb', 'Efek Rumah Kaca': '48 rb' };
+  const FOLLOWERS = F.FOLLOWERS = { 'Amai Monogatari': '12,4 rb', 'Yume Palette': '9,8 rb', 'Reality Club': '21 rb', Naykilla: '6,1 rb', 'Kohi Sekai': '3,2 rb', 'Crescendo': '2,7 rb', Idgitaf: '4,4 rb', NPD: '1,9 rb', 'Lomba Sihir': '5,5 rb', 'Efek Rumah Kaca': '48 rb' };
   const resultRow = (g) => {
     const on = S.isFollowing(g.name);
     return `<div class="row g12 tap" data-artist="${g.name}" data-type="${g.type}" style="padding:10px 0">${avatar(g.color, 48)}<div class="col g0 grow" style="min-width:0"><span class="row g6 bs">${g.name}${icon('verified', 16)}</span><span class="cap muted" style="font-weight:400">${g.type} · ${FOLLOWERS[g.name] || '1 rb'} pengikut</span></div>${chip(on ? 'Mengikuti' : 'Ikuti', on ? 'white' : 'ink', 's', `data-fol="${g.name}" style="cursor:pointer;padding:6px 12px"`)}</div>`;
@@ -540,6 +540,7 @@
   F.screen('f22b', Object.assign({}, b22b, {
     mount: (root) => {
       const ok = root.querySelector('[data-ok]');
+      { const tk = S.chekiTickets().find((t) => t.status === 'belum') || S.chekiTickets()[0]; const ds = root.querySelector('.content .body.muted'); if (tk && ds) ds.textContent = 'Pindai QR yang ditempel di meja booth ' + tk.group + '. Nomor antrean langsung kamu dapat setelah check-in.'; }
       const scan = () => {
         const fr = root.querySelector('[data-frame]');
         fr.style.borderStyle = 'solid'; fr.style.borderColor = 'var(--mint)'; fr.innerHTML = icon('check', 64, 'var(--mint)', 3);

@@ -428,7 +428,7 @@
     title: 'M6 Daftar Pemesan', group: 'mgr',
     body: () => `
       ${evHead('Pemesan')}
-      <div class="row g6">${D.members.map((m, i) => { const n = [48, 41, 37, 50, 22][i]; return card(`${avatar(m.color, 32)}<span class="cap" style="font-weight:400">${m.name}</span><span class="bs ${n === 50 ? 'danger' : ''}">${n}/50</span>`, { style: 'flex:1;align-items:center;gap:2px;padding:10px 4px' }); }).join('')}</div>
+      <div class="row g6">${D.members.map((m, i) => { const n = [48, 28, 20, 50, 16][i]; return card(`${avatar(m.color, 32)}<span class="cap" style="font-weight:400">${m.name}</span><span class="bs ${n === 50 ? 'danger' : ''}">${n}/50</span>`, { style: 'flex:1;align-items:center;gap:2px;padding:10px 4px' }); }).join('')}</div>
       <div class="row g8"><div class="row g8" style="flex:1;border:1px solid var(--line);background:var(--white);border-radius:999px;padding:10px 14px">${icon('search', 18)}<input data-q placeholder="Cari nama" style="border:0;outline:none;background:none;flex:1;min-width:0;font-size:14px"/></div><span class="chip white m tap" data-toast="Filter member">Member: Semua</span></div>
       <div class="row g6">${chip('Semua 176', 'ink', 's', 'data-group="of" data-f="all"')}${chip('PO 132', 'white', 's', 'data-group="of" data-f="PO"')}${chip('OTS 44', 'white', 's', 'data-group="of" data-f="OTS"')}</div>
       ${tbl('1.7fr 1fr .5fr 1fr', ORDERS.map((o, i) => ({ attrs: `data-row data-type="${o[4]}" data-name="${o[0].toLowerCase()}" style="grid-template-columns:1.7fr 1fr .5fr 1fr;background:${i % 2 ? 'var(--cream)' : 'var(--white)'}"`, cells: [`<b>${o[0]}</b>`, o[1], `<b>${o[2]}</b>`, stChip(o[3])] })), { head: ['Nama', 'Member', 'Qty', 'Status'] }).replace(/<span class="cap muted">/g, '<span class="lab muted">')}`,
@@ -506,7 +506,7 @@
       ${top('Catat penjualan OTS')}
       <div class="body muted">Tercatat di event Weekend Stage: muncul di tab Pemesan (label OTS), masuk antrean, dan dihitung di Rekap PO vs OTS.</div>
       ${lab('Member')}
-      <div class="row g6">${D.members.slice(0, 3).map((m, i) => chip(m.name, i ? 'white' : 'ink', 'm', `data-group="om" data-i="${i}"`)).join('')}${chip('Grup', 'white', 'm', 'data-group="om" data-i="g"')}</div>
+      <div class="row g6">${D.members.map((m, i) => (m.left === 0 ? '' : chip(m.name, i ? 'white' : 'ink', 'm', `data-group="om" data-i="${i}"`))).join('')}${chip('Grup', 'white', 'm', 'data-group="om" data-i="g"')}</div>
       ${card(`<div class="col g0 grow"><span class="bs" data-ot>Lissa · OTS</span><span class="cap muted" data-op>Rp40.000 / tiket · sisa 2</span></div>${stepper(1, { min: 1, max: 2 })}`, { row: true, style: 'align-items:center' })}
       ${lab('Pembayaran')}
       <div class="row g10">${card(`<div class="row g10">${radio(true, 'pay')}<span class="bs">Tunai</span></div>`, { sel: true, cls: 'tap', attrs: 'data-radio-card', style: 'flex:1;padding:14px' })}${card(`<div class="row g10">${radio(false, 'pay')}<span class="bs">QRIS booth</span></div>`, { cls: 'tap', attrs: 'data-radio-card', style: 'flex:1;padding:14px' })}</div>
@@ -595,7 +595,7 @@
     body: () => `
       ${evHead('Rekap')}
       ${card(`<div class="row between"><div class="col g0"><span class="cap" style="color:var(--yellow);font-weight:400">Penjualan tiket cheki</span><span class="h1">Rp6.510.000</span><span class="cap">176 dari 200 tiket · 88%</span></div><span class="tap" data-toast="Rekap diunduh (Excel)">${cic('download', 'yellow', 44, 20, '#111')}</span></div>`, { bg: 'ink' })}
-      ${card(`<span class="lab muted">Per member</span>${D.members.map((m, i) => memBar(m, [48, 41, 37, 50, 22][i], ['Rp1,79 jt', 'Rp1,52 jt', 'Rp1,37 jt', 'Rp1,83 jt', 'Rp0,77 jt'][i])).join('')}`)}
+      ${card(`<span class="lab muted">Per member</span>${D.members.map((m, i) => memBar(m, [48, 28, 20, 50, 16][i], ['Rp1,79 jt', 'Rp1,04 jt', 'Rp0,80 jt', 'Rp1,83 jt', 'Rp0,56 jt'][i])).join('')}`)}
       ${card(`<div class="row between"><span class="lab muted">PO vs OTS</span>${chip('OTS tunai dicatat staf', 'white', 's')}</div>
         <div class="progress" style="height:12px;background:var(--yellow);border-radius:6px"><i style="width:75%;border-radius:6px 0 0 6px"></i></div>
         ${dl('PO (lewat aplikasi)', '132 tiket · Rp4,6 jt')}${dl('OTS lewat aplikasi', '30 tiket · Rp1,2 jt')}${dl('OTS tunai (dicatat)', '14 tiket · Rp0,6 jt')}`)}
