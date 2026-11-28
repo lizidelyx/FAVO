@@ -32,20 +32,31 @@
     document.title = 'FAVO · ' + (def.title || id);
   }
 
+  /* Riwayat layar milik aplikasi: tab & navbar tidak menambah riwayat,
+     dan tombol yang menuju layar sebelumnya diperlakukan sebagai "kembali". */
+  const stack = [];
+  F._stack = stack;
   function go(id, replace) {
     const h = '#/' + id;
-    if (replace) { history.replaceState(null, '', h); render(id); }
-    else if (location.hash === h) render(id);
-    else location.hash = h;
+    if (replace) { history.replaceState(null, '', h); render(id); return; }
+    if (location.hash === h) { render(id); return; }
+    if (stack.length && stack[stack.length - 1] === id) { history.back(); return; }
+    if (current) stack.push(current);
+    location.hash = h;
   }
   F.go = go;
   F.back = function () {
-    if (history.length > 1 && F._navCount > 0) { F._navCount--; history.back(); }
-    else go(groupOf(current) === 'mgr' ? 'm1' : 'f04');
+    if (stack.length) history.back();
+    else go(groupOf(current) === 'mgr' ? 'm1' : 'f04', true);
   };
   F._navCount = 0;
+  F.resetHistory = () => { stack.length = 0; };
 
-  window.addEventListener('hashchange', () => render(location.hash.replace('#/', '') || START.fan));
+  window.addEventListener('hashchange', () => {
+    const id = location.hash.replace('#/', '') || START.fan;
+    if (stack.length && stack[stack.length - 1] === id) stack.pop();
+    render(id);
+  });
 
   /* ---------- Toast ---------- */
   F.toast = function (msg) {
@@ -131,7 +142,11 @@
     if ((t = el('[data-go]'))) {
       const id = t.dataset.go; F.closeSheet();
       const delay = t.hasAttribute('data-toast') ? 350 : 0;
-      setTimeout(() => { F._navCount++; go(id); }, delay);
+      // tab, navbar, atau tombol pindah bagian → ganti layar tanpa menambah riwayat
+      const swap = t.hasAttribute('data-replace') || t.hasAttribute('data-nav') || !!t.closest('.tabs');
+      // panah kembali yang punya tujuan tetap → kembali bila ada riwayat
+      const isBack = t.matches('.ib[aria-label="arrow-left"]') && stack.length;
+      setTimeout(() => { if (isBack) F.back(); else go(id, swap); }, delay);
     }
   });
 
@@ -146,9 +161,9 @@
     if (jump.dataset.mode !== mode) { fillJump(mode); jump.dataset.mode = mode; }
     jump.value = id;
   }
-  jump.addEventListener('change', () => { F._navCount++; go(jump.value); });
-  document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => { F._navCount = 0; go(START[b.dataset.mode]); }));
-  document.getElementById('reset').addEventListener('click', () => { if (F.store) F.store.reset(); F._navCount = 0; go(START[groupOf(current)]); });
+  jump.addEventListener('change', () => { stack.length = 0; go(jump.value, true); });
+  document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => { stack.length = 0; go(START[b.dataset.mode], true); }));
+  document.getElementById('reset').addEventListener('click', () => { if (F.store) F.store.reset(); stack.length = 0; go(START[groupOf(current)], true); });
 
   render(location.hash.replace('#/', '') || START.fan);
 })();

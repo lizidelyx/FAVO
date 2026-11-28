@@ -38,6 +38,9 @@
     ];
   }
 
+  /* ?ds → sesi direct selling Weekend Stage sudah dimulai (untuk tugas hari acara) */
+  if (demo || /[?&]ds/.test(location.search)) s.ds = true;
+
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
   save();
 

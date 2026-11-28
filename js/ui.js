@@ -149,7 +149,7 @@
   /* ---------- Nav bar ---------- */
   const NAV = {
     fan: [['Beranda', 'home', 'f04'], ['Shop', 'bag', 'f07'], ['Tiket', 'ticket', 'f21'], ['Pesanan', 'package', 'f18'], ['Profil', 'user', 'f25']],
-    mgr: [['Beranda', 'home', 'm1'], ['Event', 'calendar', 'm4'], ['Shop', 'bag', 'm10'], ['Pesanan', 'package', 'm12'], ['Dasbor', 'chart', 'm14']],
+    mgr: [['Beranda', 'home', 'm1'], ['Event', 'calendar', 'm4'], ['Shop', 'bag', 'm10'], ['Dasbor', 'chart', 'm14'], ['Profil', 'user', 'm18']],
   };
   F.navbar = function (kind, active) {
     return `<nav class="navbar">${NAV[kind].map(([l, ic, go]) => `<button class="nv ${l === active ? 'on' : ''}" data-go="${go}" data-nav><span class="pill">${F.icon(ic, 20)}</span>${l}</button>`).join('')}</nav>`;
