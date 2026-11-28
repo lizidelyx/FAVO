@@ -231,7 +231,7 @@
   F.screen('m9', Object.assign({}, b9, { body: () => fixHead(b9.body(), 'Rekap') }));
 
   /* ---------- Shop: Produk / Pesanan + pencarian ---------- */
-  const seg = (on) => `<div class="seg">${[['Produk', 'm10'], ['Pesanan', 'm12']].map(([l, g]) => `<button class="${l === on ? 'on' : ''}" ${l === on ? '' : `data-go="${g}" data-replace`}>${l}${l === 'Pesanan' ? ' · 20' : ''}</button>`).join('')}</div>`;
+  const seg = (on) => `<div class="seg">${[['Produk', 'm10'], ['Pesanan', 'm12']].map(([l, g]) => `<button class="${l === on ? 'on' : ''}" ${l === on ? '' : `data-go="${g}" data-replace`}>${l}${l === 'Pesanan' ? ' · ' + ORD.length : ''}</button>`).join('')}</div>`;
   const searchBar = (ph) => `<div class="row g8" style="border:1px solid var(--line);background:var(--white);border-radius:999px;padding:11px 14px">${icon('search', 18)}<input data-q placeholder="${ph}" style="border:0;outline:none;background:none;flex:1;min-width:0;font-size:15px"/></div>`;
   const b10 = F.screens.m10;
   F.screen('m10', Object.assign({}, b10, {
@@ -245,70 +245,156 @@
     },
   }));
 
+  /* ---------- Pesanan merch: Ambil di lokasi vs Kirim ekspedisi ----------
+     ship: Perlu dikirim → Dikirim (resi & lacak) → Selesai (ulasan)
+     pick: Siap diambil → Selesai (QR pembeli dipindai) → ulasan */
   const ORD = [
-    ['rp-ship', 'RP', 'blue', 'Raka P.', 'Photocard Vol.2 ×2', 170000, 'Siap kirim', 'ship'],
-    ['rp-pick', 'RP', 'blue', 'Raka P.', 'Photocard Set + T-shirt (L)', 320000, 'Siap diambil', 'pick'],
-    ['ns', 'NS', 'yellow', 'Nadia S.', 'Photocard Vol.2 ×2', 170000, 'Perlu dikemas', 'ship'],
-    ['bk', 'BK', 'pink', 'Bima K.', 'T-shirt Tour (XL)', 175000, 'Perlu dikemas', 'ship'],
-    ['da', 'DA', 'yellow', 'Dimas A.', 'T-shirt Tour (M)', 175000, 'Siap diambil', 'pick'],
-    ['al', 'AL', 'mint', 'Ayu L.', 'Photocard Vol.2 ×1', 85000, 'Dikirim', 'ship'],
-    ['sm', 'SM', 'mint', 'Sinta M.', 'Photocard Vol.2 ×1', 85000, 'Selesai', 'pick'],
-    ['yp', 'YP', 'blue', 'Yoga P.', 'T-shirt Tour (L)', 175000, 'Selesai', 'ship'],
+    ['rp-ship', 'RP', 'blue', 'Raka P.', 'Photocard Vol.2 ×2', 170000, 'Perlu dikirim', 'ship', { city: 'Jakarta Selatan', addr: 'Jl. Kemang Raya No. 12, Jakarta Selatan 12730', no: '#FV-2611-0042' }],
+    ['rp-pick', 'RP', 'blue', 'Raka P.', 'Photocard Set + T-shirt (L)', 320000, 'Siap diambil', 'pick', { no: '#FV-2611-0043' }],
+    ['ns', 'NS', 'yellow', 'Nadia S.', 'Photocard Vol.2 ×2', 170000, 'Perlu dikirim', 'ship', { city: 'Bandung', addr: 'Jl. Dago No. 88, Bandung 40135', no: '#FV-2611-0039' }],
+    ['bk', 'BK', 'pink', 'Bima K.', 'T-shirt Tour (XL)', 175000, 'Perlu dikirim', 'ship', { city: 'Surabaya', addr: 'Jl. Darmo Permai II No. 5, Surabaya 60226', no: '#FV-2611-0037' }],
+    ['da', 'DA', 'yellow', 'Dimas A.', 'T-shirt Tour (M)', 175000, 'Siap diambil', 'pick', { no: '#FV-2611-0035' }],
+    ['al', 'AL', 'mint', 'Ayu L.', 'Photocard Vol.2 ×1', 85000, 'Dikirim', 'ship', { city: 'Depok', addr: 'Jl. Margonda Raya No. 21, Depok 16424', no: '#FV-2611-0031', kurir: 'JNE Reguler', resi: 'JN0012345678', trk: [['Dalam perjalanan ke Depok', '28 Nov · 08.12'], ['Diproses di gudang Jakarta', '27 Nov · 21.40'], ['Paket diterima kurir JNE', '27 Nov · 16.05'], ['Resi diinput pengelola', '27 Nov · 15.30']] }],
+    ['fr', 'FR', 'pink', 'Fajar R.', 'Light Stick Amai ×1', 250000, 'Dikirim', 'ship', { city: 'Bekasi', addr: 'Jl. Ahmad Yani No. 3, Bekasi 17141', no: '#FV-2611-0028', kurir: 'SiCepat REG', resi: 'SCP004417820', trk: [['Kurir menuju alamat pembeli', '28 Nov · 09.30'], ['Sampai di kota tujuan Bekasi', '28 Nov · 06.10'], ['Paket diterima kurir SiCepat', '27 Nov · 14.20'], ['Resi diinput pengelola', '27 Nov · 13.55']] }],
+    ['yp', 'YP', 'blue', 'Yoga P.', 'T-shirt Tour (L)', 175000, 'Selesai', 'ship', { city: 'Tangerang', no: '#FV-2611-0019', kurir: 'JNE Reguler', resi: 'JN0012339901', done: 'Diterima pembeli · 25 Nov', rv: [5, 'Packing rapi banget, kaosnya pas dan sablonnya tebal. Makasih Amai!', '26 Nov'] }],
+    ['nk', 'NK', 'mint', 'Nisa K.', 'Photocard Vol.2 ×3', 255000, 'Selesai', 'ship', { city: 'Bogor', no: '#FV-2611-0024', kurir: 'SiCepat REG', resi: 'SCP004401276', done: 'Diterima pembeli · 27 Nov' }],
+    ['sm', 'SM', 'mint', 'Sinta M.', 'Photocard Vol.2 ×1', 85000, 'Selesai', 'pick', { no: '#FV-2611-0021', done: 'Diserahkan di Yume Palette Fest · 16 Nov, 14.10' }],
+    ['ws', 'WS', 'yellow', 'Wulan S.', 'T-shirt Tour (S)', 175000, 'Selesai', 'pick', { no: '#FV-2611-0017', done: 'Diserahkan di Yume Palette Fest · 16 Nov, 13.42', rv: [4, 'Ambilnya cepat, tinggal tunjukkan QR. Stafnya ramah.', '17 Nov'] }],
   ];
   const ordSt = (o) => (st().mord && st().mord[o[0]]) || o[6];
-  const stCol = { 'Perlu dikemas': 'yellow', 'Siap kirim': 'blue', 'Siap diambil': 'mint', Dikirim: 'mint', Selesai: 'cream' };
+  const ordX = (o) => Object.assign({}, o[8], (st().resi || {})[o[0]]);
+  const ordBy = (k, d) => ORD.find((x) => x[0] === k) || ORD.find((x) => x[0] === d);
+  const stCol = { 'Perlu dikirim': 'yellow', Dikirim: 'blue', 'Siap diambil': 'mint', Selesai: 'cream' };
+  const TYPE = {
+    ship: { l: 'Kirim ekspedisi', ic: 'truck', c: 'blue', sts: ['Perlu dikirim', 'Dikirim', 'Selesai'] },
+    pick: { l: 'Ambil di lokasi', ic: 'pin', c: 'mint', sts: ['Siap diambil', 'Selesai'] },
+  };
+  const miniStars = (n, s = 14) => `<span class="row" style="gap:1px">${[1, 2, 3, 4, 5].map((i) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${i <= n ? 'var(--yellow)' : 'none'}" stroke="#111" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>`).join('')}</span>`;
+  const ordMeta = (o, s) => {
+    const x = ordX(o);
+    if (s === 'Selesai') return x.rv ? `<span class="row g6 cap" style="font-weight:400">${miniStars(x.rv[0])} Ulasan masuk</span>` : `<span class="row g6 cap muted" style="font-weight:400">${icon('star', 14)} Menunggu ulasan</span>`;
+    if (o[7] === 'pick') return `<span class="row g6 cap" style="font-weight:400">${icon('pin', 14)} Booth B3 · Weekend Stage 29 Nov</span>`;
+    if (s === 'Dikirim') return `<span class="row g6 cap" style="font-weight:400">${icon('truck', 14)} ${x.kurir || 'JNE Reguler'} · ${x.resi || ''}</span>`;
+    return `<span class="row g6 cap" style="font-weight:400">${icon('truck', 14)} Ke ${x.city} · belum ada resi</span>`;
+  };
+  const ordRow = (o) => {
+    const s = ordSt(o); const T = TYPE[o[7]];
+    return card(`${cic(T.ic, T.c, 44, 20)}<div class="col g2 grow" style="min-width:0"><div class="row between g6"><span class="bs" style="font-size:15px">${o[3]}</span><span class="bs">${F.rp(o[5])}</span></div><span class="cap muted" style="font-weight:400">${o[4]}</span><div class="row between g6">${ordMeta(o, s)}${chip(s, stCol[s] || 'white', 's', 'style="flex:none"')}</div></div>`,
+      { row: true, cls: 'tap', attrs: `data-ord="${o[0]}" data-type="${o[7]}" data-st="${s}" data-txt="${(o[3] + ' ' + o[4]).toLowerCase()}"`, style: `align-items:center;padding:12px 14px;gap:12px;border-left:5px solid var(--${T.c === 'blue' ? 'blue' : 'mint'})` });
+  };
   F.screen('m12', {
     title: 'M12 Shop · Pesanan', group: 'mgr', nav: 'mgr', active: 'Shop',
-    body: () => `
-      <div class="row between">${head('Shop')}${ib('filter', { toast: 'Filter pesanan' })}</div>
+    body: () => {
+      const t = F.state.otype || 'ship'; const cnt = (ty, s) => ORD.filter((o) => o[7] === ty && (!s || ordSt(o) === s)).length;
+      return `
+      ${head('Shop')}
       ${seg('Pesanan')}
       ${searchBar('Cari nama pembeli atau produk')}
-      <div class="row g6" style="overflow-x:auto;margin-right:-20px;padding-right:20px">${['Semua', 'Perlu dikemas', 'Siap kirim', 'Siap diambil', 'Dikirim', 'Selesai'].map((l, i) => chip(l, i ? 'white' : 'ink', 'm', `data-group="os" data-f="${l}" style="flex:none"`)).join('')}</div>
-      <div class="col g12">${ORD.map((o) => { const s = ordSt(o); return card(`<span class="avatar bs" style="width:44px;height:44px;background:var(--${o[2]});font-size:15px">${o[1]}</span><div class="col g2 grow"><span class="bs" style="font-size:15px">${o[3]}</span><span class="cap muted" style="font-weight:400">${o[4]}</span><div class="row g6">${chip(o[7] === 'pick' ? 'Ambil di event' : 'Dikirim kurir', 'white', 's')}${chip(s, stCol[s] || 'white', 's')}</div></div><div class="col g2" style="align-items:flex-end"><span class="bs">${F.rp(o[5])}</span>${icon('chevron-right', 18)}</div>`, { row: true, cls: 'tap', attrs: `data-ord="${o[0]}" data-st="${s}" data-txt="${(o[3] + ' ' + o[4]).toLowerCase()}"`, style: 'align-items:center;padding:12px 14px;gap:12px' }); }).join('')}</div>
-      ${note('Semua pembayaran terverifikasi otomatis. Pesanan “Ambil di event” tidak butuh alamat dan resi: pindai QR pembeli saat barang diserahkan.', 'mint', 'check')}
-      <div class="row g6 cap muted" style="font-weight:400">${icon('ticket', 16)} Pesanan tiket cheki ada di menu Event.</div>`,
+      <div class="row g10">${Object.entries(TYPE).map(([k, T]) => `<div class="card tap grow" data-otype="${k}" style="flex:1;flex-direction:row;align-items:center;gap:10px;padding:12px;${k === t ? `background:var(--${T.c});border:2px solid var(--ink)` : 'border:1px solid var(--line)'}">${cic(T.ic, k === t ? 'white' : T.c, 36, 18)}<div class="col g0"><span class="bs">${T.l}</span><span class="cap muted" style="font-weight:400">${cnt(k)} pesanan</span></div></div>`).join('')}</div>
+      <div class="row g6" style="overflow-x:auto;margin-right:-20px;padding-right:20px">${TYPE[t].sts.map((l, i) => chip(`${l} · ${cnt(t, l)}`, i ? 'white' : 'ink', 'm', `data-group="os" data-f="${l}" style="flex:none"`)).join('')}</div>
+      <div class="col g12">${ORD.filter((o) => o[7] === t).map(ordRow).join('')}<div class="col g6 hidden" data-none style="align-items:center;padding:16px 0"><span class="cap muted">Tidak ada pesanan</span></div></div>
+      ${t === 'pick' ? note('Ambil di lokasi tidak butuh alamat dan resi. Pindai QR di HP pembeli saat barang diserahkan, status langsung Selesai.', 'mint', 'pin') : note('Masukkan resi untuk pesanan Perlu dikirim. Status Selesai saat pembeli menekan “Pesanan diterima” atau otomatis 3 hari setelah paket sampai.', 'blue', 'truck')}
+      <div class="row g6 cap muted" style="font-weight:400">${icon('ticket', 16)} Pesanan tiket cheki ada di menu Event.</div>`;
+    },
     mount: (root) => {
-      let f = 'Semua';
-      const apply = () => { const v = root.querySelector('[data-q]').value.toLowerCase().trim(); root.querySelectorAll('[data-ord]').forEach((r) => r.classList.toggle('hidden', (f !== 'Semua' && r.dataset.st !== f) || (!!v && !r.dataset.txt.includes(v)))); };
+      const t = F.state.otype || 'ship'; let f = TYPE[t].sts[0];
+      const apply = () => { const v = root.querySelector('[data-q]').value.toLowerCase().trim(); let n = 0; root.querySelectorAll('[data-ord]').forEach((r) => { const show = (v ? true : r.dataset.st === f) && (!v || r.dataset.txt.includes(v)); r.classList.toggle('hidden', !show); if (show) n++; }); root.querySelector('[data-none]').classList.toggle('hidden', n > 0); };
+      apply();
       root.querySelector('[data-q]').addEventListener('input', apply);
       root.addEventListener('click', (e) => {
+        const ty = e.target.closest('[data-otype]'); if (ty) { F.state.otype = ty.dataset.otype; rerender(); return; }
         const c = e.target.closest('[data-group="os"]'); if (c) { f = c.dataset.f; apply(); return; }
         const r = e.target.closest('[data-ord]'); if (!r) return;
-        const o = ORD.find((x) => x[0] === r.dataset.ord);
-        if (o[7] === 'pick') { st().pickKey = o[0]; save(); F.go('m12b'); } else { st().shipKey = o[0]; save(); F.go('m13'); }
+        const o = ORD.find((x) => x[0] === r.dataset.ord); const s = ordSt(o);
+        if (s === 'Selesai') { st().doneKey = o[0]; save(); F.go('m13c'); return; }
+        if (o[7] === 'pick') { st().pickKey = o[0]; save(); F.go('m12b'); return; }
+        st().shipKey = o[0]; save(); F.go(s === 'Dikirim' ? 'm13b' : 'm13');
       });
     },
   });
 
-  /* M12b Detail pesanan ambil di event */
+  const ordHead = (o, s) => card(`<span class="avatar bs" style="width:44px;height:44px;background:var(--${o[2]});font-size:15px">${o[1]}</span><div class="col g0 grow"><span class="bs" style="font-size:15px">${o[3]}</span><span class="cap muted" style="font-weight:400">${ordX(o).no} · ${F.rp(o[5])}</span></div>${chip(s, stCol[s], 's')}`, { row: true, style: 'align-items:center;padding:12px 16px' });
+  const typeBanner = (o, sub) => { const T = TYPE[o[7]]; return card(`${cic(T.ic, 'white', 36, 18)}<div class="col g0"><span class="bs">${T.l}</span><span class="cap" style="font-weight:400">${sub}</span></div>`, { row: true, bg: T.c, style: 'align-items:center;border:0;padding:12px 16px' }); };
+
+  /* M12b Detail pesanan ambil di lokasi */
   F.screen('m12b', {
-    title: 'M12b Pesanan Ambil di Event', group: 'mgr', after: 'm12',
+    title: 'M12b Pesanan Ambil di Lokasi', group: 'mgr', after: 'm12',
     body: () => {
-      const o = ORD.find((x) => x[0] === (st().pickKey || 'rp-pick')) || ORD[1]; const s = ordSt(o); const doneP = s === 'Selesai';
+      const o = ordBy(st().pickKey, 'rp-pick'); const s = ordSt(o); const doneP = s === 'Selesai';
       return `
       ${top('Detail pesanan')}
-      ${card(`<span class="avatar bs" style="width:44px;height:44px;background:var(--${o[2]});font-size:15px">${o[1]}</span><div class="col g0 grow"><span class="bs" style="font-size:15px">${o[3]}</span><span class="cap muted" style="font-weight:400">#FV-2611-0042 · ${F.rp(o[5])}</span></div>${chip(s, stCol[s], 's')}`, { row: true, style: 'align-items:center;padding:12px 16px' })}
-      ${card(`${icon('package', 20)}<div class="col g0"><span class="bs">Ambil di event</span><span class="cap" style="font-weight:400">Weekend Stage · Booth B3 · Sab 29 Nov, 13.30–15.30</span></div>`, { row: true, bg: 'mint', style: 'align-items:center;border:0;padding:12px 16px' })}
+      ${ordHead(o, s)}
+      ${typeBanner(o, 'Weekend Stage · Booth B3 · Sab 29 Nov, 13.30–15.30')}
       ${card(`<span class="bs">Isi pesanan</span><span class="body">${o[4]}</span>`, { style: 'gap:6px' })}
       <div class="col g10">${[['Dibayar', true], ['Siap diambil', true], ['Diserahkan & diterima pembeli', doneP]].map(([t, on]) => `<div class="row g10">${cic(on ? 'check' : 'clock', on ? 'mint' : 'cream', 28, 14)}<span class="body ${on ? '' : 'muted'}">${t}</span></div>`).join('')}</div>
       ${note(doneP ? 'Barang sudah diserahkan. QR pembeli dipindai, jadi pembeli dan pengelola sama-sama punya bukti serah terima.' : 'Tidak perlu alamat atau resi. Saat pembeli datang ke booth, pindai QR di HP-nya: status otomatis jadi Selesai dan pembeli mendapat notifikasi.', 'blue', 'shield')}`;
     },
-    bottom: () => { const o = ORD.find((x) => x[0] === (st().pickKey || 'rp-pick')) || ORD[1]; return ordSt(o) === 'Selesai' ? '' : bottom(btn('Pindai QR pengambilan', { full: true, icon: 'scan', go: 'm8b' })); },
+    bottom: () => (ordSt(ordBy(st().pickKey, 'rp-pick')) === 'Selesai' ? '' : bottom(btn('Pindai QR pengambilan', { full: true, icon: 'scan', go: 'm8b' }))),
   });
 
-  /* M13 Input resi: setelah disimpan, status jadi Dikirim */
+  /* M13 Input resi (Perlu dikirim) → Dikirim */
   const b13 = F.screens.m13;
   F.screen('m13', Object.assign({}, b13, {
+    body: () => {
+      const o = ordBy(st().shipKey, 'rp-ship'); const x = ordX(o);
+      return `
+      ${top('Input resi')}
+      ${ordHead(o, 'Perlu dikirim')}
+      ${typeBanner(o, `Kirim ke ${x.city} · ${o[4]}`)}
+      ${card(`${icon('pin', 20)}<div class="col g0"><span class="bs">${o[3]}</span><span class="cap" style="font-weight:400">${x.addr}</span></div>`, { row: true, bg: 'cream', style: 'align-items:center;padding:14px 16px' })}
+      ${F.input('Kurir', x.resi ? x.kurir : '', { ph: 'JNE Reguler' })}
+      <div class="row g10" style="align-items:flex-end"><div class="grow">${F.input('Nomor resi', x.resi || '', { ph: 'JN0012345678' })}</div><span class="tap" data-toast="Memindai barcode resi">${cic('scan', 'yellow', 52, 22)}</span></div>
+      ${note('Pembeli otomatis mendapat notifikasi beserta nomor resi setelah kamu menyimpan.', 'mint', 'bell')}`;
+    },
     bottom: () => bottom(btn('Simpan & kirim', { full: true, attrs: 'data-ship' })),
     mount: (root) => {
       const c = b13.mount && b13.mount(root);
       root.querySelector('[data-ship]').addEventListener('click', () => {
-        st().mord = Object.assign({}, st().mord, { [st().shipKey || 'rp-ship']: 'Dikirim' }); save();
+        const k = st().shipKey || 'rp-ship'; const ins = root.querySelectorAll('.content input');
+        const kurir = (ins[0] && ins[0].value.trim()) || 'JNE Reguler'; const resi = (ins[1] && ins[1].value.trim()) || 'JN0012345678';
+        st().mord = Object.assign({}, st().mord, { [k]: 'Dikirim' });
+        st().resi = Object.assign({}, st().resi, { [k]: { kurir, resi, trk: [['Menunggu kurir menjemput paket', 'Baru saja'], ['Resi diinput pengelola', 'Baru saja']] } }); save();
         F.toast('Resi tersimpan · status Dikirim · pembeli diberi tahu'); setTimeout(() => F.back(), 500);
       });
       return c;
     },
   }));
+
+  /* M13b Lacak pengiriman (Dikirim) */
+  F.screen('m13b', {
+    title: 'M13b Lacak Pengiriman', group: 'mgr', after: 'm13',
+    body: () => {
+      const o = ordBy(st().shipKey, 'al'); const x = ordX(o); const trk = x.trk || [];
+      return `
+      ${top('Lacak pengiriman')}
+      ${ordHead(o, 'Dikirim')}
+      ${typeBanner(o, `${x.kurir} · ke ${x.city}`)}
+      ${card(`<div class="row between"><div class="col g0"><span class="cap muted" style="font-weight:400">Nomor resi</span><span class="h3" style="letter-spacing:.5px">${x.resi}</span></div><span class="tap" data-toast="Nomor resi disalin">${cic('copy', 'cream', 40, 18)}</span></div>`, { style: 'padding:14px 16px' })}
+      ${card(`<span class="bs">Status paket</span><div class="col g0">${trk.map(([t, d], i) => `<div class="row top g12"><div class="col" style="align-items:center;align-self:stretch"><i style="width:14px;height:14px;border-radius:50%;flex:none;margin-top:3px;background:${i ? 'var(--line)' : 'var(--blue)'};border:2px solid ${i ? 'var(--line)' : 'var(--ink)'}"></i>${i < trk.length - 1 ? '<i style="width:2px;flex:1;background:var(--line);min-height:22px"></i>' : ''}</div><div class="col g0" style="padding-bottom:14px"><span class="body ${i ? 'muted' : ''}" style="${i ? '' : 'font-weight:700'}">${t}</span><span class="cap muted" style="font-weight:400">${d}</span></div></div>`).join('')}</div>`, { style: 'gap:12px' })}
+      ${card(`${icon('pin', 20)}<div class="col g0"><span class="bs">${o[3]}</span><span class="cap" style="font-weight:400">${x.addr}</span></div>`, { row: true, bg: 'cream', style: 'align-items:center;padding:14px 16px' })}
+      ${note('Status otomatis Selesai saat pembeli menekan “Pesanan diterima”, atau 3 hari setelah paket sampai. Dana lalu masuk saldo pencairan.', 'blue', 'help')}`;
+    },
+    bottom: () => bottom(btn('Ubah resi', { full: true, type: 'secondary', go: 'm13' })),
+  });
+
+  /* M13c Pesanan selesai: ulasan pembeli / menunggu ulasan */
+  F.screen('m13c', {
+    title: 'M13c Pesanan Selesai & Ulasan', group: 'mgr', after: 'm13b',
+    body: () => {
+      const o = ordBy(st().doneKey, 'yp'); const x = ordX(o);
+      const sub = o[7] === 'pick' ? (x.done || 'Diserahkan di booth · QR pembeli dipindai') : `${x.done || 'Diterima pembeli'} · ${x.kurir} ${x.resi}`;
+      const rv = x.rv ? card(`<div class="row g10">${avatar(o[2], 36)}<div class="col g0 grow"><span class="bs">${o[3]}</span><span class="cap muted" style="font-weight:400">${x.rv[2]}</span></div>${miniStars(x.rv[0], 16)}</div><span class="body" style="font-size:15px">${x.rv[1]}</span><div class="row g6">${chip(o[4], 'white', 's')}</div><div class="hr"></div><span class="row g6 cap tap" data-toast="Balasan ulasan dikirim" style="font-weight:700">${icon('message', 16)} Balas ulasan</span>`, { style: 'gap:10px' })
+        : card(`${cic('star', 'cream', 48, 22)}<span class="bs">Menunggu ulasan</span><span class="cap muted center" style="font-weight:400">Pembeli punya 7 hari setelah pesanan selesai untuk memberi ulasan.</span>`, { style: 'align-items:center;gap:6px;padding:20px 16px;border-style:dashed' });
+      return `
+      ${top('Pesanan selesai')}
+      ${ordHead(o, 'Selesai')}
+      ${typeBanner(o, sub)}
+      <div class="lab">Ulasan pembeli</div>
+      ${rv}
+      ${card(`${dl('Isi pesanan', o[4])}${dl('Total dibayar', F.rp(o[5]))}${dl('Masuk saldo pencairan', F.rp(Math.round(o[5] * 0.95)))}`, { style: 'gap:10px' })}
+      <span class="cap muted" style="font-weight:400;margin-top:-6px">Setelah potongan layanan FAVO 5%.</span>`;
+    },
+  });
 
   /* ---------- M18 Profil pengelola ---------- */
   F.screen('m18', {
@@ -349,7 +435,10 @@
       const di = h.indexOf('Disematkan'); const ci = h.lastIndexOf('<div class="card"', di);
       const pid = pinnedId(); const order = pid ? [pid].concat(Object.keys(POSTS).filter((k) => k !== pid)) : Object.keys(POSTS);
       h = h.slice(0, ci) + order.map((k) => postCard(k, k === pid)).join('');
-      return h.replace(`${ib('users', { go: 'm17' })}${ib('switch', { go: 'f04' })}`, '');
+      h = h.replace(`${ib('users', { go: 'm17' })}${ib('switch', { go: 'f04' })}`, '');
+      /* header beranda: logo FAVO seperti mode penggemar */
+      const logo = `<div class="row g6"><span class="row g2"><i style="width:9px;height:12px;border-radius:50%;background:#111;display:block"></i><i style="width:9px;height:12px;border-radius:50%;background:#111;display:block"></i></span><div class="col g0"><span class="h3" style="line-height:18px">FAVO</span><span class="lab" style="font-size:7px;line-height:8px">fan commerce</span></div></div>`;
+      return h.replace(/<div class="col g6"><span class="chip ink s"[^>]*>Mode pengelola<\/span><div class="h1">[^<]*<\/div><\/div>/, logo);
     },
     sheets: {
       pinned: () => F.sheet(`${sRow('pinned', 'Lepas sematan', 'Status kembali tampil sesuai urutan waktu', 'data-unpin')}${sRow('edit', 'Edit status', '', 'data-toast="Mode edit status" data-close')}${sRow('message', 'Matikan komentar', '', 'data-toast="Komentar dimatikan" data-close')}${sRow('x', 'Hapus status', '', 'data-toast="Status dihapus" data-close', true)}`),

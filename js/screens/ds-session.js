@@ -60,6 +60,13 @@
     },
   }));
 
+  /* 25 Profil & 24b: kartu Saldo FAVO besar, seperti saldo di profil pengelola */
+  const saldoCard = () => F.card(`<span class="row g6 cap" style="color:var(--yellow);font-weight:400">${icon('wallet', 16, 'var(--yellow)')}Saldo FAVO · hanya terlihat olehmu</span><span class="h1" style="font-size:28px">${F.rp(st().saldo || 0)}</span><span class="cap" style="font-weight:400">Dari refund event · bisa dipakai di grup mana pun</span><div class="row g10" style="margin-top:4px">${F.btn('Riwayat', { type: 'secondary', grow: true, go: 'f24b', style: 'background:transparent;color:#fff;border-color:#fff' })}${F.btn('Pakai belanja', { type: 'yellow', grow: true, go: 'f07' })}</div>`, { bg: 'ink', style: 'gap:6px;padding:18px 16px' });
+  wrap('f25', (b) => ({
+    body: () => { const h = b.body(); const j = h.indexOf('<div class="lab">Grup yang diikuti'); return j < 0 ? h : h.slice(0, j) + saldoCard() + h.slice(j); },
+  }));
+  wrap('f24b', (b) => ({ body: () => b.body().replace(/(font-size:32px;line-height:40px;font-weight:800">)Rp73\.000/, `$1${F.rp(st().saldo || 0)}`) }));
+
   /* 07 Shop: kolom cari produk */
   wrap('f07', (b) => ({
     body: () => {
