@@ -117,6 +117,45 @@
     mount: (root) => { const c = b.mount && b.mount(root); goEv(root); return c; },
   }));
 
+
+  /* ---------- Profil artis: Karya & Member jadi tab ---------- */
+  const TABS = [['Postingan', 'f09a'], ['Foto', 'f09b'], ['Jadwal', 'f09c'], ['Shop', 'f09d'], ['Karya'], ['Member']];
+  const tabsHtml = (on, local) => `<div class="tabs" data-ptabs style="overflow-x:auto;scrollbar-width:none;gap:18px">${TABS.map(([l, go]) => {
+    const isOn = l === on;
+    const a = go ? (local && l === 'Postingan' ? `data-ptab="Postingan"` : `data-go="${go}"`) : `data-ptab="${l}"`;
+    return `<span class="tb ${isOn ? 'on' : ''}" ${isOn && !local ? '' : a}>${l}</span>`;
+  }).join('')}</div>`;
+  const blockEnd = (h, a) => { const re = /<div[\s>]|<\/div>/g; re.lastIndex = a; let d = 0, m; while ((m = re.exec(h))) { d += m[0] === '</div>' ? -1 : 1; if (!d) return re.lastIndex; } return h.length; };
+  const cut = (h, marker) => { const i = h.indexOf(marker); if (i < 0) return [h, '']; const a = h.lastIndexOf('<div class="card', i); const e = blockEnd(h, a); return [h.slice(0, a) + h.slice(e), h.slice(a, e)]; };
+  const swapTabs = (h, on, local) => { const i = h.indexOf('<div class="tabs spread"'); if (i < 0) return h; return h.slice(0, i) + tabsHtml(on, local) + h.slice(blockEnd(h, i)); };
+  /* tab Karya/Member dari sub-halaman → buka profil di tab itu */
+  const ptabClick = (root) => root.querySelectorAll('[data-ptab]').forEach((el) => el.addEventListener('click', () => { F.state.ptab = el.dataset.ptab; F.go('f09a', true); }));
+  ['f09b', 'f09c', 'f09d'].forEach((id) => wrap(id, (b) => ({
+    body: () => { const t = ['Foto', 'Jadwal', 'Shop'][['f09b', 'f09c', 'f09d'].indexOf(id)]; return swapTabs(b.body(), t, false); },
+    mount: (root) => { const c = b.mount && b.mount(root); ptabClick(root); return c; },
+  })));
+  wrap('f09a', (b) => ({
+    raw: () => {
+      let h = b.raw(), karya, member;
+      [h, karya] = cut(h, '<span class="lab muted">Karya</span>');
+      [h, member] = cut(h, 'h3">Member (');
+      const ti = h.indexOf('<div class="tabs spread"'); if (ti < 0) return h;
+      const ci = h.lastIndexOf('<div class="col g16"', ti), ce = blockEnd(h, ci);
+      const te = blockEnd(h, ti);
+      const posts = h.slice(te, ce - 6);
+      const sec = (k, html, extra = '') => `<div class="col g16 ${k === 'Postingan' ? '' : 'hidden'}" data-pt="${k}">${html}${extra}</div>`;
+      const noMember = `<div class="col g6" style="align-items:center;text-align:center;padding:30px 0"><span class="bs">Solo artis</span><span class="cap muted" style="font-weight:400">Tidak ada daftar member.</span></div>`;
+      return h.slice(0, ti) + tabsHtml('Postingan', true) + sec('Postingan', posts) + sec('Karya', karya) + sec('Member', member || noMember) + h.slice(ce - 6);
+    },
+    mount: (root) => {
+      const c = b.mount && b.mount(root);
+      const show = (k) => { root.querySelectorAll('[data-pt]').forEach((s) => s.classList.toggle('hidden', s.dataset.pt !== k)); root.querySelectorAll('[data-ptabs] .tb').forEach((t) => t.classList.toggle('on', t.textContent === k)); };
+      root.querySelectorAll('[data-ptab]').forEach((el) => el.addEventListener('click', () => show(el.dataset.ptab)));
+      if (F.state.ptab) { show(F.state.ptab); F.state.ptab = null; }
+      return c;
+    },
+  }));
+
   /* ---------- Saldo FAVO: Rp108.000 dari refund ---------- */
   wrap('f24b', (b) => ({
     body: () => {
