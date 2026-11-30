@@ -436,6 +436,9 @@
       const pid = pinnedId(); const order = pid ? [pid].concat(Object.keys(POSTS).filter((k) => k !== pid)) : Object.keys(POSTS);
       h = h.slice(0, ci) + order.map((k) => postCard(k, k === pid)).join('');
       h = h.replace(`${ib('users', { go: 'm17' })}${ib('switch', { go: 'f04' })}`, '');
+      /* Story: tidak ada deretan story per member; dibuat dengan ketuk foto profil grup (+) */
+      { const a = h.indexOf('<div class="hscroll">'); if (a >= 0) { const re = /<div[\s>]|<\/div>/g; re.lastIndex = a; let d = 0, m, end = a; while ((m = re.exec(h))) { d += m[0] === '</div>' ? -1 : 1; if (!d) { end = re.lastIndex; break; } } h = h.slice(0, a) + h.slice(end); } }
+      h = h.replace(avatar('pink', 60), `<span class="tap" data-go="m2" style="position:relative;flex:none;display:inline-flex;border-radius:50%;padding:3px;background:conic-gradient(var(--pink),var(--yellow),var(--mint),var(--pink))"><span style="display:inline-flex;border-radius:50%;border:2px solid var(--white)">${avatar('pink', 56)}</span><span class="cic" style="position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;background:var(--ink);border:2px solid var(--white)">${icon('plus', 14, '#fff', 3)}</span></span>`);
       /* Channel di kanan atas, di samping notifikasi (seperti IG) */
       h = h.replace(ib('bell', { go: 'm16' }), ib('megaphone', { go: 'm2b' }) + ib('bell', { go: 'm16' }));
       h = h.replace(listItem('megaphone', 'pink', 'Channel broadcast', 'Kirim pengumuman ke 3,4 rb anggota', { go: 'm2b' }), '');
