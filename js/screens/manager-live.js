@@ -52,7 +52,7 @@
       ${top(title, 'help', { rightToast: 'Panduan membuat event' })}
       ${lab('1. Info event')}
       <div class="tap col g6" data-toast="Pilih foto header dari galeri" style="background:var(--blue);border-radius:20px;padding:22px 16px;align-items:center;text-align:center">${cic('image', 'white', 44, 22)}<span class="bs">Foto header acara</span><span class="cap">Tampil di Shop · Cheki &amp; Acara dan Detail Acara</span></div>
-      ${fld('Nama event', '', { ph: 'Weekend Stage' })}
+      ${fld('Nama event', '', { ph: 'Idol Fest' })}
       <div class="row g10"><div class="grow">${fld('Tanggal', 'Sab, 29 Nov 2026')}</div><div class="grow">${fld('Jam', '13.00–17.00')}</div></div>
       ${fld('Lokasi', 'GOR Bulungan, Jakarta')}
       ${lab('2. Tiket yang dijual')}
@@ -130,7 +130,7 @@
       },
     }));
   });
-  const sh = () => F.state.share || { back: 'm4', kind: 'event', name: 'Weekend Stage · 29 Nov', color: 'blue', cap: 'Form cheki Weekend Stage sudah dibuka! 💛' };
+  const sh = () => F.state.share || { back: 'm4', kind: 'event', name: 'Idol Fest · 29 Nov', color: 'blue', cap: 'Form cheki Idol Fest sudah dibuka! 💛' };
 
   F.screen('m5s', {
     title: 'M5s Bagikan ke Story', group: 'mgr', after: 'm5c',

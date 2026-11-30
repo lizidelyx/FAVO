@@ -1,7 +1,7 @@
 /* =========================================================
    PENGGEMAR · sesi direct selling & pencarian Shop
    - Notifikasi "Sesi direct selling dimulai" (06 + banner di Beranda)
-   - Check-in Weekend Stage baru bisa setelah pengelola memulai sesi
+   - Check-in Idol Fest baru bisa setelah pengelola memulai sesi
    - Kolom cari produk di Shop
    ========================================================= */
 (function () {
@@ -11,7 +11,7 @@
   const ds = () => !!st().ds;
   const wrap = (id, patch) => { const b = F.screens[id]; if (b) F.screen(id, Object.assign({}, b, patch(b))); };
 
-  const DS_TEXT = 'Amai Monogatari membuka booth B3 di Weekend Stage. Check-in sekarang untuk mendapat nomor antrean.';
+  const DS_TEXT = 'Amai Monogatari membuka booth B3 di Idol Fest. Check-in sekarang untuk mendapat nomor antrean.';
 
   /* 06 Notifikasi: notifikasi baru paling atas */
   wrap('f06', (b) => ({
@@ -42,23 +42,7 @@
     },
   }));
 
-  /* 22b Check-in: Weekend Stage terkunci sebelum sesi dimulai */
-  wrap('f22b', (b) => ({
-    mount: (root) => {
-      const c = b.mount && b.mount(root);
-      const tk = F.store.chekiTickets().find((t) => t.status === 'belum');
-      if (tk && tk.event === 'Weekend Stage' && !ds()) {
-        const block = (e) => {
-          e.stopImmediatePropagation(); e.preventDefault();
-          const ok = root.querySelector('[data-ok]');
-          ok.innerHTML = F.card(`${cic('clock', 'white', 40, 20)}<div class="col g0"><span class="bs">Sesi direct selling belum dimulai</span><span class="cap">Check-in dibuka saat Amai Monogatari memulai sesi (jadwal 13.30). Kamu akan mendapat notifikasi.</span></div>`, { row: true, bg: 'yellow', style: 'align-items:center;border:0' });
-          ok.classList.remove('hidden');
-        };
-        root.querySelectorAll('[data-scan],[data-scan-link]').forEach((el) => el.addEventListener('click', block, true));
-      }
-      return c;
-    },
-  }));
+  /* 22b Check-in: untuk UT, check-in tidak dikunci walau sesi direct selling belum dimulai */
 
   /* 25 Profil & 24b: kartu Saldo FAVO besar, seperti saldo di profil pengelola */
   const saldoCard = () => F.card(`<span class="row g6 cap" style="color:var(--yellow);font-weight:400">${icon('wallet', 16, 'var(--yellow)')}Saldo FAVO · hanya terlihat olehmu</span><span class="h1" style="font-size:28px">${F.rp(st().saldo || 0)}</span><span class="cap" style="font-weight:400">Dari refund event · bisa dipakai di grup mana pun</span><div class="row g10" style="margin-top:4px">${F.btn('Riwayat', { type: 'secondary', grow: true, go: 'f24b', style: 'background:transparent;color:#fff;border-color:#fff' })}${F.btn('Pakai belanja', { type: 'yellow', grow: true, go: 'f07' })}</div>`, { bg: 'ink', style: 'gap:6px;padding:18px 16px' });

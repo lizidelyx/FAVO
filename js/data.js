@@ -30,7 +30,7 @@
       { name: 'Lomba Sihir', color: 'yellow', type: 'Band' },
       { name: 'Efek Rumah Kaca', color: 'mint', type: 'Band' },
     ],
-    event: { name: 'Weekend Stage', date: 'Sab, 29 Nov', venue: 'GOR Bulungan, Jakarta', booth: 'Booth B3', ds: '13.30–15.30', checkin: '13.15' },
+    event: { name: 'Idol Fest', date: 'Sab, 29 Nov', venue: 'GOR Bulungan, Jakarta', booth: 'Booth B3', ds: '13.30–15.30', checkin: '13.15' },
     fan: { name: 'Raka Pratama', handle: '@rakapratama', since: 2024, oshi: 'Lissa · Amai Monogatari' },
   };
   /* Status sederhana yang bertahan selama sesi (mis. jumlah keranjang) */

@@ -91,7 +91,7 @@
     body: () => `
       <div class="row between"><div class="row g6"><span class="row g2"><i style="width:9px;height:12px;border-radius:50%;background:#111;display:block"></i><i style="width:9px;height:12px;border-radius:50%;background:#111;display:block"></i></span><div class="col g0"><span class="h3" style="line-height:18px">FAVO</span><span class="lab" style="font-size:7px;line-height:8px">fan commerce</span></div></div><div class="row g8">${ib('search', { go: 'f04s' })}${ib('bell', { go: 'f06', dot: 3 })}</div></div>
       <div class="hscroll">${story('Amai Monogatari', 'pink', { live: true, go: 'f05c' })}${story('Yume Palette', 'mint', { go: 'f05' })}${story('Reality Club', 'blue', { seen: true, go: 'f05' })}${story('Naykilla', 'yellow', { sug: true, go: 'f05b' })}${story('Kohi Sekai', 'pink', { sug: true, go: 'f05' })}</div>
-      ${post({ name: 'Amai Monogatari', color: 'pink', time: '2 mnt', bg: 'pink', likes: '2.418', handle: 'amaimonogatari', jp: true, caption: '週末ステージまであと4日！土曜日のチェキ会で待ってるね💛', cardTitle: 'Cheki Weekend Stage', cardSub: 'Sesi dibuka · mulai Rp35.000', cardGo: 'f11a' })}
+      ${post({ name: 'Amai Monogatari', color: 'pink', time: '2 mnt', bg: 'pink', likes: '2.418', handle: 'amaimonogatari', jp: true, caption: 'アイドルフェスまであと4日！土曜日のチェキ会で待ってるね💛', cardTitle: 'Cheki Idol Fest', cardSub: 'Sesi dibuka · mulai Rp35.000', cardGo: 'f11a' })}
       ${post({ name: 'Yume Palette', color: 'mint', promo: true, bg: 'mint', likes: '1.106', handle: 'yumepalette', caption: 'Light Stick v2 edisi terbatas, PO dibuka sampai 30 Nov! 💚', cardTitle: 'Light Stick v2', cardSub: 'Edisi terbatas · Rp250.000', cardGo: 'f10' })}
       ${post({ name: 'Reality Club', color: 'blue', time: '3 jam', bg: 'blue', likes: '864', handle: 'realityclub', caption: 'Teaser single baru, rilis Jumat ini 🎧', cardTitle: 'Reality Club · Profil', cardSub: 'Dengar teaser di Karya', cardGo: 'f09a' })}`,
     mount: (root) => {
@@ -110,7 +110,7 @@
         const cap = t.parentElement.querySelector('[data-captext]'); const orig = cap.textContent;
         t.addEventListener('click', () => {
           const tr = t.dataset.on;
-          cap.textContent = tr ? orig : '4 hari lagi menuju Weekend Stage! Kami tunggu di sesi cheki hari Sabtu ya 💛';
+          cap.textContent = tr ? orig : '4 hari lagi menuju Idol Fest! Kami tunggu di sesi cheki hari Sabtu ya 💛';
           t.textContent = tr ? 'Lihat terjemahan' : 'Diterjemahkan dari bahasa Jepang · Lihat versi asli';
           if (tr) delete t.dataset.on; else t.dataset.on = '1';
         });
@@ -212,7 +212,7 @@
 
   F.screen('f05', {
     title: '05 Story Idol', group: 'fan',
-    raw: () => storyRaw({ bg: 'var(--ink)', fg: '#fff', done: 0, name: 'Amai Monogatari', sub: '2 jam lalu', panel: 'var(--mint)', title: 'H-4 menuju<br/>Weekend Stage!', lab: 'Sesi cheki dibuka', ctaTitle: 'Weekend Stage · Sab, 29 Nov', ctaSub: 'Sisa 42 slot · mulai Rp35.000', go: 'f11a' }),
+    raw: () => storyRaw({ bg: 'var(--ink)', fg: '#fff', done: 0, name: 'Amai Monogatari', sub: '2 jam lalu', panel: 'var(--mint)', title: 'H-4 menuju<br/>Idol Fest!', lab: 'Sesi cheki dibuka', ctaTitle: 'Idol Fest · Sab, 29 Nov', ctaSub: 'Sisa 42 slot · mulai Rp35.000', go: 'f11a' }),
     mount: storyMount('f05b'),
   });
 
@@ -310,14 +310,14 @@
      ========================================================= */
   const NOTIFS = [
     ['Hari ini', [
-      { ic: 'wallet', bg: 'mint', t: 'Event dibatalkan · dana dikembalikan', d: 'Weekend Stage batal. Rp108.000 masuk ke Saldo FAVO-mu.', hl: 1, go: 'f24a', cat: 'Pesanan' },
+      { ic: 'wallet', bg: 'mint', t: 'Event dibatalkan · dana dikembalikan', d: 'Idol Fest batal. Rp108.000 masuk ke Saldo FAVO-mu.', hl: 1, go: 'f24a', cat: 'Pesanan' },
       { ic: 'star', bg: 'yellow', t: 'Sesi cheki dengan Lissa selesai', tm: 'baru saja', d: 'Mau simpan foto cheki-mu? Beri ulasan sesi.', go: 'f20b', cat: 'Antrean' },
       { ic: 'star', bg: 'blue', t: 'Terima kasih sudah datang!', tm: '2 j', d: 'Tiket masukmu dipindai. Beri ulasan & foto 3rd Anniversary Live.', go: 'f20c', cat: 'Antrean' },
-      { ic: 'clock', bg: 'yellow', t: 'PO cheki tutup besok', tm: '5 mnt', d: 'Kamu belum beli cheki Weekend Stage. Kuota tersisa 24.', go: 'f11a', cat: 'Idol' },
+      { ic: 'clock', bg: 'yellow', t: 'PO cheki tutup besok', tm: '5 mnt', d: 'Kamu belum beli cheki Idol Fest. Kuota tersisa 24.', go: 'f11a', cat: 'Idol' },
       { ic: 'calendar', bg: 'blue', t: 'Event baru dari Amai Monogatari', tm: '20 mnt', d: '3rd Anniversary Live · Min, 14 Des. Tiket presale sudah dibuka.', go: 'f11c', cat: 'Idol' },
-      { ic: 'bell', bg: 'mint', t: 'Besok: Weekend Stage', tm: '1 jam', d: 'Amai Monogatari tampil 13.00 · check-in booth B3 dibuka 13.15.', go: 'f08b', cat: 'Antrean' },
+      { ic: 'bell', bg: 'mint', t: 'Besok: Idol Fest', tm: '1 jam', d: 'Amai Monogatari tampil 13.00 · check-in booth B3 dibuka 13.15.', go: 'f08b', cat: 'Antrean' },
       { ic: 'clock', bg: 'yellow', t: 'Giliranmu sebentar lagi!', tm: '2 mnt', d: 'Nomor A-024 dipanggil ±5 menit lagi di booth cheki Lissa.', hl: 1, go: 'f23b', cat: 'Antrean' },
-      { ic: 'live', bg: 'pink', t: 'Amai Monogatari membuat story baru', tm: '1 jam', d: '“Sesi cheki Weekend Stage sudah dibuka!”', hl: 1, go: 'f05', cat: 'Idol' },
+      { ic: 'live', bg: 'pink', t: 'Amai Monogatari membuat story baru', tm: '1 jam', d: '“Sesi cheki Idol Fest sudah dibuka!”', hl: 1, go: 'f05', cat: 'Idol' },
       { ic: 'check', bg: 'mint', t: 'Pembayaran berhasil', tm: '1 jam', d: 'Pesanan #FV-2611 dibayar via QRIS. Tidak perlu kirim bukti transfer.', go: 'f16', cat: 'Pesanan' },
     ]],
     ['Kemarin', [
@@ -383,6 +383,9 @@
     ['mint', 'Edisi terbatas', 'pink', 'Light Stick v2', 'Yume Palette', 250000],
     ['blue', 'PO', 'yellow', 'Vinyl “Senja Kala”', 'Reality Club', 320000],
     ['yellow', 'PO · 5 hari', 'yellow', 'T-shirt Tour 2026', 'Amai Monogatari', 175000],
+    ['pink', 'PO · 3 hari', 'yellow', 'Photocard Set Debut', 'Yume Palette', 75000],
+    ['blue', 'Baru', 'mint', 'Tote Bag Palette', 'Yume Palette', 90000],
+    ['yellow', 'PO', 'yellow', 'Kaos “Lagu Kita”', 'Naykilla', 160000],
   ];
   F.screen('f07', {
     title: '07 Shop (Merch)', group: 'fan', nav: 'fan', active: 'Shop',
@@ -412,10 +415,10 @@
   F.screen('f08', {
     title: '08 Shop · Cheki & Acara', group: 'fan', nav: 'fan', active: 'Shop',
     body: () => `
-      ${shopHead([0, 1])}
+      ${shopHead([0])}
       <div class="tabs" style="border-bottom:0"><span class="tb" data-go="f07">Semua</span><span class="tb" data-go="f07">Merch</span><span class="tb on">Cheki &amp; Acara<i class="fa-tdot"></i></span></div>
       ${F.note('Beli di sini. Tiket QR &amp; nomor antrean otomatis masuk ke tab Tiket.', 'mint', 'ticket')}
-      ${evCard({ bg: 'blue', date: 'SAB, 29 NOV', title: 'Weekend Stage · Amai Monogatari', venue: 'GOR Bulungan, Jakarta', c1: 'Per member · mulai Rp35.000', c2: 'Cheki grup · Rp120.000', p: 0.72, left: 'Sisa 42 dari 200 slot', close: 'Tutup 28 Nov, 20.00', go: 'f08b', btnGo: 'f11a' })}
+      ${evCard({ bg: 'blue', date: 'SAB, 29 NOV', title: 'Idol Fest · Amai Monogatari', venue: 'GOR Bulungan, Jakarta', c1: 'Per member · mulai Rp35.000', c2: 'Cheki grup · Rp120.000', p: 0.72, left: 'Sisa 42 dari 200 slot', close: 'Tutup 28 Nov, 20.00', go: 'f08b', btnGo: 'f11a' })}
       ${card(`${art('yellow', 56, 56, 36, 'cream', 14)}<div class="col g2 grow"><div class="bs">Amai Monogatari 3rd Anniversary Live</div><div class="cap muted" style="font-weight:400">Event sendiri · tiket masuk + cheki</div></div>${chip('Tiket', 'ink', 's')}`, { row: true, go: 'f11c', style: 'align-items:center;gap:12px' })}
       ${evCard({ bg: 'pink', date: 'MIN, 7 DES', title: 'Amai Monogatari × Yume Palette Fest', venue: 'Sabuga, Bandung', c1: 'Tiket masuk · Rp120.000', c2: '+ Cheki', p: 0.38, left: 'Sisa 310 tiket', close: 'Tutup 5 Des', go: 'f11c', btnGo: 'f11c' })}`,
   });
@@ -434,7 +437,7 @@
     body: () => `
       ${top('Detail acara', 'share', { rightToast: 'Link acara disalin' })}
       ${art('blue', '100%', 150, 80, 'cream', 20)}
-      <div class="h1">Weekend Stage Vol.12</div>
+      <div class="h1">Idol Fest Vol.12</div>
       <div class="row g6" style="margin-top:-8px">${chip('Sab, 29 Nov', 'yellow', 's')}${chip('GOR Bulungan, Jakarta', 'white', 's')}</div>
       <div class="card bg-ink" style="gap:12px">
         <span class="lab" style="color:var(--yellow)">PO cheki Amai Monogatari ditutup dalam</span>
@@ -450,13 +453,13 @@
         <div class="row g10 bs">${icon('pin', 18)}Booth B3, sebelah kanan pintu masuk</div>
       </div>
       ${sh('Rundown')}
-      ${photoPh('blue', 'RUNDOWN WEEKEND STAGE', 'rundown')}
+      ${photoPh('blue', 'RUNDOWN IDOL FEST', 'rundown')}
       <div class="cap muted" style="font-weight:400;margin-top:-6px">Foto rundown diunggah pengelola dari penyelenggara</div>
       ${sh('Denah booth')}
       ${photoPh('mint', 'DENAH VENUE · BOOTH B3', 'denah')}`,
     bottom: () => bottom(btn('Pesan tiket cheki', { go: 'f11a', full: true })),
     sheets: {
-      rundown: zoomSheet('blue', 'Rundown Weekend Stage', [['12.00', 'Open gate'], ['13.00', 'Amai Monogatari tampil'], ['13.30', 'Direct selling cheki'], ['15.30', 'DS ditutup'], ['16.00', 'Penampil berikutnya']]),
+      rundown: zoomSheet('blue', 'Rundown Idol Fest', [['12.00', 'Open gate'], ['13.00', 'Amai Monogatari tampil'], ['13.30', 'Direct selling cheki'], ['15.30', 'DS ditutup'], ['16.00', 'Penampil berikutnya']]),
       denah: zoomSheet('mint', 'Denah venue · Booth B3', [['Pintu masuk', 'Sisi utara'], ['Panggung', 'Tengah'], ['Booth B3', 'Kanan pintu masuk'], ['Merch', 'Booth B1–B2']]),
     },
     mount: (root) => {
@@ -510,7 +513,7 @@
     title: '11a Pesan Tiket Cheki', group: 'fan',
     body: () => `
       ${top('Pesan tiket cheki')}
-      ${evHead('blue', 'Weekend Stage · Amai Monogatari', 'Sab, 29 Nov · GOR Bulungan')}
+      ${evHead('blue', 'Idol Fest · Amai Monogatari', 'Sab, 29 Nov · GOR Bulungan')}
       ${sh('Pilih member & jumlah')}
       <div class="card" style="gap:0;padding:4px 16px">${D.members.map((m, i) => `${i ? F.hr() : ''}<div class="row g12" style="padding:12px 0">
         <span class="${m.left ? '' : 'fa-dis'}">${avatar(m.color, 44)}</span>

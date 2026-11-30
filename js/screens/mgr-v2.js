@@ -23,7 +23,7 @@
   };
   const sRow = (ic, t, s, attrs = '', danger = false) => `<div class="row g12 tap" ${attrs} style="padding:8px 0">${cic(ic, danger ? 'pink' : 'cream', 40, 18)}<div class="col g0 grow"><span class="bs ${danger ? 'danger' : ''}">${t}</span>${s ? `<span class="cap muted" style="font-weight:400">${s}</span>` : ''}</div></div>`;
   const liveDot = (c = 'var(--danger)') => `<i style="width:8px;height:8px;border-radius:50%;background:${c};display:inline-block;flex:none"></i>`;
-  const liveChip = () => `<span class="chip white s" style="color:var(--danger);border:1px solid var(--danger);gap:5px">${liveDot()}LIVE · Hari H</span>`;
+  const liveChip = () => `<span class="chip white s" style="color:var(--danger);border:1px solid var(--danger);gap:5px">${liveDot()}Sedang berlangsung</span>`;
 
   /* ---------- Sesi direct selling ---------- */
   const dsSheets = {
@@ -49,7 +49,7 @@
   /* ---------- Kepala halaman event ---------- */
   const evTabs = (active) => `<div class="tabs spread" style="border:0">${[['Pemesan', 'm6'], ['Antrean', 'm7'], ['Rekap', 'm9']].map(([l, g]) => `<span class="tb ${l === active ? 'on' : ''}" data-go="${g}" data-replace style="${l === active ? '' : 'border-color:transparent'}">${l}</span>`).join('')}</div>`;
   const evChips = () => `<div class="row g6 wrap">${liveChip()}${chip('Form OTS dibuka', 'yellow', 's')}${chip('GOR Bulungan', 'white', 's')}</div>`;
-  const evHead = (active) => `${top('Weekend Stage', 'more', { rightGo: 'm4b' })}${evChips()}${evTabs(active)}`;
+  const evHead = (active) => `${top('Idol Fest', 'more', { rightGo: 'm4b' })}${evChips()}${evTabs(active)}`;
   /* ganti kepala lama (chip + 4 tab) di HTML layar bawaan */
   const fixHead = (html, active, extra = '') => {
     const ti = html.indexOf('<div class="tabs spread"');
@@ -70,12 +70,12 @@
       <div class="row between">${head('Event')}${btn('Tambah event', { type: 'yellow', icon: 'plus', go: 'm5' })}</div>
       <div class="row g6">${chip('Mendatang (3)', 'ink', 'm', 'data-group="evf"')}${chip('Selesai', 'white', 'm', 'data-group="evf"')}${chip('Draf', 'white', 'm', 'data-group="evf"')}</div>
       <div class="col g16" data-evlist>
-        <div data-f="Mendatang (3)">${evCard('29', 'NOV', 'Weekend Stage', 'GOR Bulungan, Jakarta', liveChip() + chip('Form OTS dibuka', 'yellow', 's') + (ds() ? chip('Sesi DS berlangsung', 'mint', 's') : ''), 176, 200, 'Rp6,5 jt', 'm6', true)}</div>
-        <div data-f="Mendatang (3)">${evCard('30', 'NOV', 'Weekend Stage Day 2', 'GOR Bulungan, Jakarta', chip('Form PO dibuka', 'mint', 's'), 92, 200, 'Rp3,5 jt', 'm6')}</div>
+        <div data-f="Mendatang (3)">${evCard('29', 'NOV', 'Idol Fest', 'GOR Bulungan, Jakarta', liveChip() + chip('Form OTS dibuka', 'yellow', 's') + (ds() ? chip('Sesi DS berlangsung', 'mint', 's') : ''), 176, 200, 'Rp6,5 jt', 'm6', true)}</div>
+        <div data-f="Mendatang (3)">${evCard('06', 'DES', 'JJM Festival', 'GOR Bulungan, Jakarta', chip('Form PO dibuka', 'mint', 's'), 92, 200, 'Rp3,5 jt', 'm6')}</div>
         <div data-f="Mendatang (3) Draf">${evCard('07', 'DES', 'Amai Monogatari × Yume Palette Fest', 'Sabuga, Bandung', chip('Draf', 'white', 's'), 0, 150, '—', 'm5')}</div>
-        <div data-f="Selesai" class="hidden">${evCard('16', 'NOV', 'Autumn Idol Fest', 'Mall Kelapa Gading, Jakarta', chip('Selesai', 'cream', 's'), 148, 150, 'Rp5,6 jt', 'm9')}</div>
+        <div data-f="Selesai" class="hidden">${evCard('16', 'NOV', 'Autumn Showcase', 'Mall Kelapa Gading, Jakarta', chip('Selesai', 'cream', 's'), 148, 150, 'Rp5,6 jt', 'm9')}</div>
       </div>
-      ${hint('Form PO dan form OTS tidak dibuka bersamaan: form PO ditutup sebelum hari H, lalu form OTS dibuka di hari H. Event yang sedang berlangsung ditandai LIVE.')}`,
+      ${hint('Form PO dan form OTS tidak dibuka bersamaan: form PO ditutup sebelum hari H, lalu form OTS dibuka di hari H. Event hari ini ditandai “Sedang berlangsung”.')}`,
     onSelect: (g, t, root) => { if (g !== 'evf') return; const f = t.textContent; root.querySelectorAll('[data-evlist]>[data-f]').forEach((e) => e.classList.toggle('hidden', !e.dataset.f.includes(f))); },
     /* form Tambah event selalu mulai dengan tiket kosong */
     mount: (root) => root.querySelectorAll('[data-go="m5"]').forEach((e) => e.addEventListener('click', () => { F.state.m5tickets = []; F.state._m5preset = null; }, true)),
@@ -111,7 +111,7 @@
         <div class="col g0" data-qlist></div>`, { style: 'gap:10px' })}
       ${hint('Tidak hadir → nomor pindah ke belakang, tiket tetap berlaku. PO, OTS aplikasi, dan OTS tunai ada di satu antrean. Pembeli OTS tunai tidak mendapat notifikasi, jadi panggil nomornya dengan suara.')}
       ${listItem('qr', 'yellow', 'QR check-in booth', 'Tampilkan di meja booth untuk check-in penggemar', { go: 'm7b' })}
-      ${listItem('wallet', 'mint', 'Catat OTS tunai', 'Pembeli tanpa aplikasi langsung masuk antrean', { go: 'm7c' })}
+      ${listItem('wallet', 'mint', 'Tambah tiket OTS', 'Pembeli tanpa aplikasi langsung masuk antrean', { go: 'm7c' })}
       ${listItem('scan', 'blue', 'Pindai merch & tiket masuk', 'Serah terima merch atau tiket masuk event', { go: 'm8' })}
       <span class="cap tap center danger" data-sheet="dsend" style="text-decoration:underline;padding:6px">Akhiri sesi direct selling</span>`}`,
     mount: (root) => {
@@ -174,7 +174,7 @@
   const b7c = F.screens.m7c;
   F.screen('m7c', withDs(Object.assign({}, b7c, {
     body: () => {
-      if (!ds()) return `${top('Catat penjualan OTS')}${lockPanel('Pencatatan OTS tunai')}`;
+      if (!ds()) return `${top('Tambah tiket OTS')}${lockPanel('Pencatatan OTS tunai')}`;
       const n = 31 + (st().otsCash || []).length;
       return b7c.body().replace(/A-031/g, 'A-0' + n).replace('Nomor ini masuk antrean yang sama dengan pembeli PO.', 'Nomor ini langsung masuk daftar antrean dengan status “Dalam antrean”, sama seperti pembeli PO.');
     },
@@ -273,7 +273,7 @@
   const ordMeta = (o, s) => {
     const x = ordX(o);
     if (s === 'Selesai') return x.rv ? `<span class="row g6 cap" style="font-weight:400">${miniStars(x.rv[0])} Ulasan masuk</span>` : `<span class="row g6 cap muted" style="font-weight:400">${icon('star', 14)} Menunggu ulasan</span>`;
-    if (o[7] === 'pick') return `<span class="row g6 cap" style="font-weight:400">${icon('pin', 14)} Booth B3 · Weekend Stage 29 Nov</span>`;
+    if (o[7] === 'pick') return `<span class="row g6 cap" style="font-weight:400">${icon('pin', 14)} Booth B3 · Idol Fest 29 Nov</span>`;
     if (s === 'Dikirim') return `<span class="row g6 cap" style="font-weight:400">${icon('truck', 14)} ${x.kurir || 'JNE Reguler'} · ${x.resi || ''}</span>`;
     return `<span class="row g6 cap" style="font-weight:400">${icon('truck', 14)} Ke ${x.city} · belum ada resi</span>`;
   };
@@ -324,7 +324,7 @@
       return `
       ${top('Detail pesanan')}
       ${ordHead(o, s)}
-      ${typeBanner(o, 'Weekend Stage · Booth B3 · Sab 29 Nov, 13.30–15.30')}
+      ${typeBanner(o, 'Idol Fest · Booth B3 · Sab 29 Nov, 13.30–15.30')}
       ${card(`<span class="bs">Isi pesanan</span><span class="body">${o[4]}</span>`, { style: 'gap:6px' })}
       <div class="col g10">${[['Dibayar', true], ['Siap diambil', true], ['Diserahkan & diterima pembeli', doneP]].map(([t, on]) => `<div class="row g10">${cic(on ? 'check' : 'clock', on ? 'mint' : 'cream', 28, 14)}<span class="body ${on ? '' : 'muted'}">${t}</span></div>`).join('')}</div>
       ${note(doneP ? 'Barang sudah diserahkan. QR pembeli dipindai, jadi pembeli dan pengelola sama-sama punya bukti serah terima.' : 'Tidak perlu alamat atau resi. Saat pembeli datang ke booth, pindai QR di HP-nya: status otomatis jadi Selesai dan pembeli mendapat notifikasi.', 'blue', 'shield')}`;
@@ -420,7 +420,7 @@
 
   /* ---------- M1: status yang disematkan memperbarui profil ---------- */
   const POSTS = {
-    g: { name: 'Amai Monogatari', c: 'pink', time: '27 Nov, 10.00', text: 'Weekend Stage 29 Nov! Pemesanan tiket cheki sudah dibuka di Shop. Batas 5 tiket per orang ya~', l: '3,1 rb', k: 204, v: '12 rb' },
+    g: { name: 'Amai Monogatari', c: 'pink', time: '27 Nov, 10.00', text: 'Idol Fest 29 Nov! Pemesanan tiket cheki sudah dibuka di Shop. Batas 5 tiket per orang ya~', l: '3,1 rb', k: 204, v: '12 rb' },
     l: { name: 'Lissa', c: 'pink', time: '23 Nov, 23.52', text: 'Pulang latihan, makan, tidur sebentar, terus bangun lagi. Sampai ketemu Sabtu ya!', l: '2,4 rb', k: 128, v: '8,9 rb' },
   };
   F.POSTS = POSTS;
@@ -432,10 +432,13 @@
   F.screen('m1', Object.assign({}, b1, {
     body: () => {
       let h = b1.body();
-      const di = h.indexOf('Disematkan'); const ci = h.lastIndexOf('<div class="card"', di);
+      const di = h.indexOf('Disematkan'); const ci = h.lastIndexOf('<div class="card', di);
       const pid = pinnedId(); const order = pid ? [pid].concat(Object.keys(POSTS).filter((k) => k !== pid)) : Object.keys(POSTS);
       h = h.slice(0, ci) + order.map((k) => postCard(k, k === pid)).join('');
       h = h.replace(`${ib('users', { go: 'm17' })}${ib('switch', { go: 'f04' })}`, '');
+      /* Channel di kanan atas, di samping notifikasi (seperti IG) */
+      h = h.replace(ib('bell', { go: 'm16' }), ib('megaphone', { go: 'm2b' }) + ib('bell', { go: 'm16' }));
+      h = h.replace(listItem('megaphone', 'pink', 'Channel broadcast', 'Kirim pengumuman ke 3,4 rb anggota', { go: 'm2b' }), '');
       /* header beranda: logo FAVO seperti mode penggemar */
       const logo = `<div class="row g6"><span class="row g2"><i style="width:9px;height:12px;border-radius:50%;background:#111;display:block"></i><i style="width:9px;height:12px;border-radius:50%;background:#111;display:block"></i></span><div class="col g0"><span class="h3" style="line-height:18px">FAVO</span><span class="lab" style="font-size:7px;line-height:8px">fan commerce</span></div></div>`;
       return h.replace(/<div class="col g6"><span class="chip ink s"[^>]*>Mode pengelola<\/span><div class="h1">[^<]*<\/div><\/div>/, logo);

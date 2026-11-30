@@ -254,13 +254,13 @@
      11a Pesan tiket cheki (PO atau OTS di hari H) · 11c tiket acara
      ========================================================= */
   const EV = {
-    f11a: { event: 'Weekend Stage', date: 'Sab, 29 Nov', venue: 'GOR Bulungan', kind: 'cheki' },
+    f11a: { event: 'Idol Fest', date: 'Sab, 29 Nov', venue: 'GOR Bulungan', kind: 'cheki' },
     f11c: { event: '3rd Anniversary Live', date: 'Min, 14 Des', venue: 'Live house Kemang', kind: 'entry' },
   };
   const OTS_LEFT = { Lissa: 2, Velyne: 9, Prew: 4, Ai: 0, Debo: 6, Eiri: 7, Yola: 12, Arisu: 4, Tara: 0 };
   /* Konteks event yang dipesan: Amai Monogatari (PO) atau Yume Palette (OTS hari ini) */
   const ORDER_EV = {
-    amai: { event: 'Weekend Stage', group: 'Amai Monogatari', gc: 'pink', date: 'Sab, 29 Nov', venue: 'GOR Bulungan', bg: 'blue', members: () => D.members, gch: () => D.groupCheki, ots: false },
+    amai: { event: 'Idol Fest', group: 'Amai Monogatari', gc: 'pink', date: 'Sab, 29 Nov', venue: 'GOR Bulungan', bg: 'blue', members: () => D.members, gch: () => D.groupCheki, ots: false },
     yume: { event: 'Mangdu Fest', group: 'Yume Palette', gc: 'mint', date: 'Hari ini, 28 Nov', venue: 'Mangga Dua Square', bg: 'mint', members: () => D.yumeMembers, gch: () => D.yumeCheki, ots: true },
   };
   const curEv = () => ORDER_EV[st().orderEv] || ORDER_EV.amai;
@@ -565,7 +565,7 @@
   delete F.screens.f22c; F.order.splice(F.order.indexOf('f22c'), 1);
 
   /* Antrean & giliran memakai nomor dari tiket yang sudah check-in */
-  const myQ = () => S.chekiTickets().find((t) => t.status === 'antre');
+  const myQ = () => { const a = S.chekiTickets().filter((t) => t.status === 'antre'); return a.find((t) => t.member === st().selMember) || a.find((t) => t.id === st().lastQ) || a[0]; };
   ['f23', 'f23b'].forEach((id) => {
     const b = F.screens[id];
     F.screen(id, Object.assign({}, b, {

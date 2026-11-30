@@ -17,7 +17,7 @@
     ts: { id: 'ts', name: 'T-shirt Tour 2026', group: 'Amai Monogatari', gc: 'pink', bg: 'yellow', price: 150000, max: 5, chip: ['PO · 5 hari', 'yellow'], chip2: null, sub: 'katun combed 24s', ship: 'Estimasi kirim 10–15 Jan 2027', variants: [['S', 150000], ['M', 150000], ['L', 150000], ['XL', 160000], ['XXL', 170000]], sold: '64 / 120 terjual' },
   };
 
-  const blank = () => ({ cart: [], tickets: [], saldo: 0, following: [], liked: {}, comments: {}, checkout: null, viewGroup: null, product: 'pc', seq: 1, nextQueue: 24 });
+  const blank = () => ({ cart: [], tickets: [], saldo: 108000, following: [], liked: {}, comments: {}, checkout: null, viewGroup: null, product: 'pc', seq: 1, nextQueue: 24 });
   let s;
   try { s = JSON.parse(sessionStorage.getItem(KEY)) || blank(); } catch (e) { s = blank(); }
 
@@ -29,16 +29,16 @@
   if (demo) {
     s = blank();
     s.demoSeeded = true;
-    s.saldo = 73000;
+    s.saldo = 108000;
     s.following = ['Amai Monogatari', 'Yume Palette', 'Reality Club'];
     s.tickets = [
-      { id: 't1', kind: 'cheki', event: 'Weekend Stage', group: 'Amai Monogatari', date: 'Sab, 29 Nov', venue: 'GOR Bulungan', member: 'Lissa', color: 'pink', qty: 2, status: 'belum' },
-      { id: 't2', kind: 'cheki', event: 'Weekend Stage', group: 'Amai Monogatari', date: 'Sab, 29 Nov', venue: 'GOR Bulungan', member: 'Velyne', color: 'mint', qty: 1, status: 'belum' },
+      { id: 't1', kind: 'cheki', event: 'Idol Fest', group: 'Amai Monogatari', date: 'Sab, 29 Nov', venue: 'GOR Bulungan', member: 'Lissa', color: 'pink', qty: 2, status: 'belum' },
+      { id: 't2', kind: 'cheki', event: 'Idol Fest', group: 'Amai Monogatari', date: 'Sab, 29 Nov', venue: 'GOR Bulungan', member: 'Velyne', color: 'mint', qty: 1, status: 'belum' },
       { id: 't3', kind: 'entry', event: '3rd Anniversary Live', group: 'Amai Monogatari', date: 'Min, 14 Des', venue: 'Live house Kemang', member: 'Reguler', color: 'blue', qty: 1, status: 'belum' },
     ];
   }
 
-  /* ?ds → sesi direct selling Weekend Stage sudah dimulai (untuk tugas hari acara) */
+  /* ?ds → sesi direct selling Idol Fest sudah dimulai (untuk tugas hari acara) */
   if (demo || /[?&]ds/.test(location.search)) s.ds = true;
 
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
@@ -93,11 +93,12 @@
       const target = ev || ((belum.find((t) => /Hari ini/.test(t.date)) || belum[0] || {}).event);
       const ts = belum.filter((t) => t.event === target);
       ts.forEach((t) => { t.status = 'antre'; t.queue = 'A-0' + String(s.nextQueue++).padStart(2, '0'); });
+      if (ts.length) { s.lastQ = ts[0].id; s.selMember = ts[0].member; }
       save();
       return ts;
     },
     addOts(items) {
-      items.forEach((i) => s.tickets.push({ id: 't' + s.seq++, kind: 'cheki', event: 'Weekend Stage', group: 'Amai Monogatari', date: 'Sab, 29 Nov', venue: 'GOR Bulungan', member: i.member, color: i.color, qty: i.qty, status: 'antre', ots: true, queue: 'A-0' + String(s.nextQueue++).padStart(2, '0') }));
+      items.forEach((i) => s.tickets.push({ id: 't' + s.seq++, kind: 'cheki', event: 'Idol Fest', group: 'Amai Monogatari', date: 'Sab, 29 Nov', venue: 'GOR Bulungan', member: i.member, color: i.color, qty: i.qty, status: 'antre', ots: true, queue: 'A-0' + String(s.nextQueue++).padStart(2, '0') }));
       save();
     },
     isFollowing(n) { return s.following.includes(n); },

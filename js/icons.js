@@ -10,6 +10,7 @@ window.ICONS = {
   'arrow-right':'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
   'arrow-left':'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
   'chevron-right':'<path d="m9 18 6-6-6-6"/>',
+  'chevron-left':'<path d="m15 18-6-6 6-6"/>',
   'chevron-down':'<path d="m6 9 6 6 6-6"/>',
   cart:'<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
   'cart-plus':'<path d="M2.5 3h2.2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L20.5 7H8"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/><path d="M14 8.5v4M12 10.5h4"/>',
