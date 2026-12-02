@@ -156,6 +156,40 @@
     },
   }));
 
+  /* ---------- Profil penggemar: Edit profil ---------- */
+  const DEF_BIO = () => `Penggemar Amai Monogatari sejak ${D.fan.since}. Selalu datang Idol Fest!`;
+  const prof = () => Object.assign({ name: D.fan.name, uname: D.fan.handle.replace('@', ''), bio: DEF_BIO(), oshi: 'Lissa' }, st().fanProf || {});
+  const escH = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  wrap('f25', (b) => ({
+    body: () => {
+      const p = prof();
+      let h = b.body().replace(`<span class="h2">${D.fan.name}</span>`, `<span class="h2">${escH(p.name)}</span>`).replace(`>${D.fan.handle}</span>`, `>@${escH(p.uname)}</span>`).replace(DEF_BIO(), escH(p.bio)).replace(`Oshi: ${D.fan.oshi}`, `Oshi: ${escH(p.oshi)} · Amai Monogatari`);
+      return h.replace(F.btn('Atur tampilan profil', { type: 'secondary', grow: true, go: 'f25b', style: 'min-height:48px' }), F.btn('Edit profil', { type: 'secondary', grow: true, go: 'f25e', icon: 'edit', style: 'min-height:48px' }) + F.btn('Atur tampilan', { type: 'secondary', grow: true, go: 'f25b', style: 'min-height:48px' }));
+    },
+  }));
+  F.screen('f25e', {
+    title: '25e Edit Profil', group: 'fan', after: 'f25',
+    body: () => { const p = prof(); return `
+      ${F.top('Edit profil')}
+      <div class="col g8" style="align-items:center"><span class="tap" data-toast="Pilih foto profil" style="position:relative">${avatar('yellow', 96)}<span class="cic" style="position:absolute;right:0;bottom:0;width:32px;height:32px;background:var(--ink);border:3px solid var(--cream)">${icon('camera', 16, '#fff')}</span></span><span class="cap tap" data-toast="Pilih foto profil" style="text-decoration:underline">Ganti foto</span></div>
+      <div data-f="name">${F.input('Nama', escH(p.name))}</div>
+      <div data-f="uname">${F.input('Username', escH(p.uname))}</div>
+      <div data-f="bio">${F.input('Bio', escH(p.bio), { area: true })}</div>
+      <div class="lab muted">Oshi (member favorit)</div>
+      <div class="row g8 wrap" style="margin-top:-6px">${D.members.map((m) => chip(m.name, m.name === p.oshi ? 'ink' : 'white', 'm', `data-group="oshi" data-oshi="${m.name}" style="cursor:pointer"`)).join('')}</div>
+      ${F.hint('Nama, foto, dan bio terlihat oleh penggemar lain. Riwayat pesanan dan alamat tetap privat.')}`; },
+    bottom: () => F.bottom(btn('Simpan', { full: true, attrs: 'data-save' })),
+    mount: (root) => {
+      root.querySelector('[data-save]').addEventListener('click', () => {
+        const v = (k) => { const el = root.querySelector(`[data-f="${k}"] .in`); return el ? el.value.trim() : ''; };
+        const sel = root.querySelector('[data-oshi].ink');
+        const p = prof();
+        st().fanProf = { name: v('name') || p.name, uname: (v('uname') || p.uname).replace('@', ''), bio: v('bio') || p.bio, oshi: sel ? sel.dataset.oshi : p.oshi };
+        save(); F.toast('Profil disimpan'); history.back();
+      });
+    },
+  });
+
   /* ---------- Saldo FAVO: Rp108.000 dari refund ---------- */
   wrap('f24b', (b) => ({
     body: () => {
