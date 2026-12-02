@@ -471,11 +471,11 @@
       /* baris atas sampul: logo + Channel + Notifikasi */
       h = h.replace(/<div class="row between" style="padding:0 20px;position:relative;z-index:2">[\s\S]*?<\/div>/, `<div class="row between" style="padding:0 20px;position:relative;z-index:2">${logo}<div class="row g8">${ib('megaphone', { go: 'm2b' })}${ib('bell', { go: 'm16' })}</div></div>`);
       /* foto profil → buat story */
-      h = h.replace(/<span class="avatar" style="position:absolute;left:20px;bottom:-46px;([^"]*)">([\s\S]*?)<\/span>(\s*<\/div>)/, (m0, sty, inner, end) => `<span class="avatar tap" data-go="m2" style="position:absolute;left:20px;bottom:-46px;${sty}">${inner}<span class="cic" style="position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;background:var(--ink);border:2px solid var(--cream)">${icon('plus', 16, '#fff', 3)}</span></span>${end}`);
+      h = h.replace(/<span class="avatar" style="position:absolute;left:20px;bottom:-46px;([^"]*)">([\s\S]*?)<\/span>(\s*<\/div>)/, (m0, sty, inner, end) => `<span class="tap" data-go="m2" style="position:absolute;left:20px;bottom:-46px;display:inline-block;line-height:0;z-index:2"><span class="avatar" style="${sty}">${inner}</span><span class="cic" style="position:absolute;right:2px;bottom:2px;width:30px;height:30px;background:var(--ink);border:3px solid var(--cream);z-index:3">${icon('plus', 16, '#fff', 3)}</span></span>${end}`);
       /* Ikuti → Edit profil */
       const fi = h.indexOf('data-sheet="follow"') >= 0 ? h.indexOf('data-sheet="follow"') : h.indexOf('data-follow-now');
       const rs = h.lastIndexOf('<div class="row g10">', fi), re = h.indexOf('</div>', fi) + 6;
-      h = h.slice(0, rs) + `<div class="row g10">${btn('Edit profil', { type: 'secondary', go: 'm3', grow: true, icon: 'edit' })}${ib('eye', { go: 'f09a', toast: 'Pratinjau sebagai penggemar' })}<span data-bell hidden></span></div>` + h.slice(re);
+      h = h.slice(0, rs) + `<div class="row g10">${btn('Edit profil', { type: 'secondary', go: 'm3', grow: true, icon: 'edit' })}<span data-bell hidden></span></div>` + h.slice(re);
       /* Channel & Komunitas versi pengelola */
       h = h.replace('data-go="f27"', 'data-go="m2b"').replace('data-go="f09f"', 'data-go="m1b"');
       /* event terdekat → halaman event pengelola */
