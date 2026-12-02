@@ -457,6 +457,46 @@
     mount: (root) => { const c = b1.mount && b1.mount(root); root.addEventListener('click', (e) => { const s = e.target.closest('[data-pid]'); if (s) F.state._pid = s.dataset.pid; }, true); return c; },
   }));
 
+  /* ---------- M1 = tampilan profil grup seperti dilihat penggemar (09a) ----------
+     Bedanya: tombol Ikuti → Edit profil, foto profil (+) untuk story,
+     Channel & notifikasi di kanan atas, status bisa ditulis & disematkan */
+  const bm1 = F.screens.m1;
+  F.screen('m1', Object.assign({}, bm1, {
+    body: undefined, nav: null,
+    raw: () => {
+      const s = st(), oldVG = s.viewGroup; s.viewGroup = D.group.name;
+      let h = F.screens.f09a.raw();
+      s.viewGroup = oldVG;
+      const logo = `<div class="row g6" style="background:rgba(255,255,255,.85);border-radius:999px;padding:6px 12px"><span class="row g2"><i style="width:9px;height:12px;border-radius:50%;background:#111;display:block"></i><i style="width:9px;height:12px;border-radius:50%;background:#111;display:block"></i></span><div class="col g0"><span class="h3" style="line-height:18px">FAVO</span><span class="lab" style="font-size:7px;line-height:8px">fan commerce</span></div></div>`;
+      /* baris atas sampul: logo + Channel + Notifikasi */
+      h = h.replace(/<div class="row between" style="padding:0 20px;position:relative;z-index:2">[\s\S]*?<\/div>/, `<div class="row between" style="padding:0 20px;position:relative;z-index:2">${logo}<div class="row g8">${ib('megaphone', { go: 'm2b' })}${ib('bell', { go: 'm16' })}</div></div>`);
+      /* foto profil → buat story */
+      h = h.replace(/<span class="avatar" style="position:absolute;left:20px;bottom:-46px;([^"]*)">([\s\S]*?)<\/span>(\s*<\/div>)/, (m0, sty, inner, end) => `<span class="avatar tap" data-go="m2" style="position:absolute;left:20px;bottom:-46px;${sty}">${inner}<span class="cic" style="position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;background:var(--ink);border:2px solid var(--cream)">${icon('plus', 16, '#fff', 3)}</span></span>${end}`);
+      /* Ikuti → Edit profil */
+      const fi = h.indexOf('data-sheet="follow"') >= 0 ? h.indexOf('data-sheet="follow"') : h.indexOf('data-follow-now');
+      const rs = h.lastIndexOf('<div class="row g10">', fi), re = h.indexOf('</div>', fi) + 6;
+      h = h.slice(0, rs) + `<div class="row g10">${btn('Edit profil', { type: 'secondary', go: 'm3', grow: true, icon: 'edit' })}${ib('eye', { go: 'f09a', toast: 'Pratinjau sebagai penggemar' })}<span data-bell hidden></span></div>` + h.slice(re);
+      /* Channel & Komunitas versi pengelola */
+      h = h.replace('data-go="f27"', 'data-go="m2b"').replace('data-go="f09f"', 'data-go="m1b"');
+      /* event terdekat → halaman event pengelola */
+      h = h.replace(/data-ev="[a-z]+"/, 'data-go="m6"');
+      /* tab: Foto/Jadwal/Shop ke halaman pengelola */
+      h = h.replace(/<span class="tb\s*" data-go="f09b">Foto<\/span>/, '').replace('data-go="f09c"', 'data-go="m4"').replace('data-go="f09d"', 'data-go="m10"');
+      /* Postingan: tulis status + status yang bisa disematkan */
+      const pid = pinnedId(); const order = pid ? [pid].concat(Object.keys(POSTS).filter((k) => k !== pid)) : Object.keys(POSTS);
+      const posts = card(`${cic('edit', 'yellow', 36, 18)}<span class="body muted grow">Tulis status untuk pengikut…</span>${icon('image', 22)}`, { row: true, toast: 'Tulis status baru', style: 'align-items:center;padding:10px 14px' }) + order.map((k) => postCard(k, k === pid)).join('');
+      h = h.replace(/(data-pt="Postingan">)[\s\S]*?(<\/div><div class="col g16 hidden" data-pt="Karya")/, (m0, a, b) => a + posts + b);
+      /* navbar pengelola */
+      h = h.replace(F.navbar('fan', 'Beranda'), F.navbar('mgr', 'Beranda'));
+      return h;
+    },
+    mount: (root) => {
+      const c = F.screens.f09a.mount && F.screens.f09a.mount(root);
+      root.addEventListener('click', (e) => { const x = e.target.closest('[data-pid]'); if (x) F.state._pid = x.dataset.pid; }, true);
+      return c;
+    },
+  }));
+
   /* Dasbor: tombol ganti mode pindah ke Profil */
   const b14 = F.screens.m14;
   F.screen('m14', Object.assign({}, b14, { body: () => b14.body().replace(ib('switch', { go: 'f04' }), '') }));
