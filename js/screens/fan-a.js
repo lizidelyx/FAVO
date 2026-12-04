@@ -310,7 +310,7 @@
      ========================================================= */
   const NOTIFS = [
     ['Hari ini', [
-      { ic: 'wallet', bg: 'mint', t: 'Event dibatalkan · dana dikembalikan', d: 'Idol Fest batal. Rp108.000 masuk ke Saldo FAVO-mu.', hl: 1, go: 'f24a', cat: 'Pesanan' },
+      { ic: 'wallet', bg: 'mint', t: 'Event dibatalkan · dana dikembalikan', d: 'Winter Gig (13 Des) batal. Rp108.000 masuk ke Saldo FAVO-mu.', hl: 1, go: 'f24a', cat: 'Pesanan' },
       { ic: 'star', bg: 'yellow', t: 'Sesi cheki dengan Lissa selesai', tm: 'baru saja', d: 'Mau simpan foto cheki-mu? Beri ulasan sesi.', go: 'f20b', cat: 'Antrean' },
       { ic: 'star', bg: 'blue', t: 'Terima kasih sudah datang!', tm: '2 j', d: 'Tiket masukmu dipindai. Beri ulasan & foto 3rd Anniversary Live.', go: 'f20c', cat: 'Antrean' },
       { ic: 'clock', bg: 'yellow', t: 'PO cheki tutup besok', tm: '5 mnt', d: 'Kamu belum beli cheki Idol Fest. Kuota tersisa 24.', go: 'f11a', cat: 'Idol' },

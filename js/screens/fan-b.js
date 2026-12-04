@@ -326,8 +326,8 @@
     title: '24a Event Dibatalkan · Refund', group: 'fan',
     body: () => `
       ${top('Detail tiket')}
-      ${card(`${chip('Event dibatalkan', 'white', 's', 'style="align-self:flex-start"')}<span class="h3" style="font-size:17px">${D.event.name} · Amai Monogatari</span><span class="cap" style="font-weight:400">${D.event.date} · GOR Bulungan. Alasan dari pengelola: venue ditutup karena cuaca buruk.</span>`, { bg: 'pink', flat: true, style: 'gap:6px' })}
-      ${card(`<span class="bs">Pengembalian dana</span>${dl('Lissa × 2', 'Rp70.000', 'body')}${dl('Velyne × 1', 'Rp35.000', 'body')}${dl('Biaya layanan', 'Rp3.000', 'body')}<div class="hr"></div>${dl('Masuk ke Saldo FAVO', 'Rp108.000', 'h3', 'success')}`, { style: 'gap:10px' })}
+      ${card(`${chip('Event dibatalkan', 'white', 's', 'style="align-self:flex-start"')}<span class="h3" style="font-size:17px">Winter Gig · Amai Monogatari</span><span class="cap" style="font-weight:400">Sab, 13 Des · Aeon Mall BSD. Alasan dari pengelola: venue tidak bisa dipakai di tanggal tersebut.</span>`, { bg: 'pink', flat: true, style: 'gap:6px' })}
+      ${card(`<span class="bs">Pengembalian dana</span>${dl('Tiket masuk Reguler × 1', 'Rp105.000', 'body')}${dl('Biaya layanan', 'Rp3.000', 'body')}<div class="hr"></div>${dl('Masuk ke Saldo FAVO', 'Rp108.000', 'h3', 'success')}`, { style: 'gap:10px' })}
       ${card(`${tl('Event dibatalkan pengelola', 'Kam, 27 Nov · 09.10')}${tl('Tiket otomatis dinonaktifkan', 'QR tidak bisa dipindai lagi')}${tl('Dana masuk Saldo FAVO', 'Kam, 27 Nov · 09.11')}`)}
       ${note('Refund otomatis dan langsung, tanpa perlu mengajukan atau mengirim bukti apa pun.', 'mint', 'check')}`,
     bottom: () => bottom(btn('Lihat Saldo FAVO', { full: true, go: 'f24b' })),
@@ -340,7 +340,7 @@
       ${top('Saldo FAVO', 'help', { rightToast: 'Tentang Saldo FAVO' })}
       ${card(`<span class="row g6 cap" style="color:var(--yellow)">${icon('wallet', 16, 'var(--yellow)')}Saldo tersedia</span><span style="font-size:32px;line-height:40px;font-weight:800">Rp73.000</span><span class="cap" style="font-weight:400">Bisa dipakai untuk tiket cheki dan merch dari grup mana pun.</span>`, { bg: 'ink', style: 'gap:4px' })}
       <div class="lab">Riwayat</div>
-      ${card(`<div class="row g12">${cic('wallet', 'mint', 36, 18)}<div class="col g0 grow"><span class="bs">Refund · Idol Fest dibatalkan</span><span class="cap muted" style="font-weight:400">27 Nov</span></div><span class="bs success">+Rp108.000</span></div>
+      ${card(`<div class="row g12">${cic('wallet', 'mint', 36, 18)}<div class="col g0 grow"><span class="bs">Refund · Winter Gig dibatalkan</span><span class="cap muted" style="font-weight:400">27 Nov</span></div><span class="bs success">+Rp108.000</span></div>
         <div class="hr"></div>
         <div class="row g12">${cic('ticket', 'yellow', 36, 18)}<div class="col g0 grow"><span class="bs">Dipakai · Cheki Yume Palette Fest (Lissa)</span><span class="cap muted" style="font-weight:400">28 Nov</span></div><span class="bs">−Rp35.000</span></div>`, { style: 'gap:14px' })}
       ${note('Saldo hanya berasal dari refund dan tidak bisa diisi ulang. Saldo tidak kedaluwarsa.', 'blue', 'help')}`,

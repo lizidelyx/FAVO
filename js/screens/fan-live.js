@@ -478,14 +478,15 @@
   F.screen('f21', {
     title: '21 Tiket Saya', group: 'fan', nav: 'fan', active: 'Tiket',
     body: () => {
-      const g = evGroups(), events = Object.keys(g);
-      const head = `<div class="h1" style="margin-top:8px">Tiket saya</div><div class="row g8" style="margin-top:-6px">${chip(`Aktif (${events.length})`, 'ink', 's')}${chip('Riwayat', 'white', 's', 'data-go="f20b" style="cursor:pointer"')}</div>`;
+      const g = evGroups(), events = Object.keys(g).sort((x, y) => (g[x][0].status === 'batal') - (g[y][0].status === 'batal')), aktif = events.filter((e) => g[e][0].status !== 'batal').length;
+      const head = `<div class="h1" style="margin-top:8px">Tiket saya</div><div class="row g8" style="margin-top:-6px">${chip(`Aktif (${aktif})`, 'ink', 's')}${chip('Riwayat', 'white', 's', 'data-go="f20b" style="cursor:pointer"')}</div>`;
       if (!events.length) return `${head}
         <div class="col g10" style="align-items:center;text-align:center;margin-top:50px">${mascot('pink', 110)}<div class="h2" style="margin-top:8px">Belum ada tiket</div><div class="body muted">Tiket cheki dan tiket acara yang kamu beli akan muncul di sini, lengkap dengan QR per member.</div></div>
         ${btn('Lihat cheki & acara', { full: true, go: 'f08' })}
         ${hint('Di hari acara, tiket OTS (on the spot) juga dibeli dari halaman yang sama, selama grup membukanya.')}`;
       return head + events.map((e) => {
         const ts = g[e], t0 = ts[0];
+        if (t0.status === 'batal') return card(`<div class="row between top"><div class="col g0"><span class="h3">${e} · ${t0.group}</span><span class="cap muted">${t0.date} · ${t0.venue}</span></div>${chip('Dibatalkan', 'pink', 's')}</div><div class="hr"></div><div class="row g12">${cic('wallet', 'mint', 40, 20)}<div class="col g0 grow"><span class="bs" style="font-size:15px">Tiket masuk ${t0.member} · ${t0.qty} orang</span><span class="cap muted">Event dibatalkan · dana dikembalikan</span></div>${chip('Lihat detail', 'white', 's', 'data-go="f24a" style="cursor:pointer;padding:5px 10px"')}</div>`, { cls: 'tap', attrs: 'data-go="f24a"' });
         if (t0.kind === 'entry') return card(`<div class="row between top"><div class="col g0"><span class="h3">${e} · ${t0.group}</span><span class="cap muted">${t0.date} · ${t0.venue}</span></div>${chip('Tiket masuk', 'blue', 's')}</div><div class="hr"></div>${ts.map((t) => `<div class="row g12">${cic('ticket', 'blue', 40, 20)}<div class="col g0 grow"><span class="bs" style="font-size:15px">${t.member} · ${t.qty} orang</span><span class="cap muted">Dipindai di pintu masuk</span></div>${chip('Lihat QR', 'white', 's', 'data-go="f22d" style="cursor:pointer;padding:5px 10px"')}</div>`).join('')}`);
         const antre = ts.find((t) => t.status === 'antre'), belum = ts.some((t) => t.status === 'belum');
         ts.forEach((t) => { if (t.status === 'selesai') t.queue = t.queue || '—'; });

@@ -17,7 +17,9 @@
     ts: { id: 'ts', name: 'T-shirt Tour 2026', group: 'Amai Monogatari', gc: 'pink', bg: 'yellow', price: 150000, max: 5, chip: ['PO · 5 hari', 'yellow'], chip2: null, sub: 'katun combed 24s', ship: 'Estimasi kirim 10–15 Jan 2027', variants: [['S', 150000], ['M', 150000], ['L', 150000], ['XL', 160000], ['XXL', 170000]], sold: '64 / 120 terjual' },
   };
 
-  const blank = () => ({ cart: [], tickets: [], saldo: 108000, following: [], liked: {}, comments: {}, checkout: null, viewGroup: null, product: 'pc', seq: 1, nextQueue: 24 });
+  /* 1 tiket di awal: Winter Gig dibatalkan → refund Rp108.000 ke Saldo FAVO */
+  const BATAL = () => ({ id: 't0', kind: 'entry', event: 'Winter Gig', group: 'Amai Monogatari', date: 'Sab, 13 Des', venue: 'Aeon Mall BSD', member: 'Reguler', color: 'pink', qty: 1, status: 'batal' });
+  const blank = () => ({ cart: [], tickets: [BATAL()], saldo: 108000, following: [], liked: {}, comments: {}, checkout: null, viewGroup: null, product: 'pc', seq: 1, nextQueue: 24 });
   let s;
   try { s = JSON.parse(sessionStorage.getItem(KEY)) || blank(); } catch (e) { s = blank(); }
 
@@ -32,6 +34,7 @@
     s.saldo = 108000;
     s.following = ['Amai Monogatari', 'Yume Palette', 'Reality Club'];
     s.tickets = [
+      BATAL(),
       { id: 't1', kind: 'cheki', event: 'Idol Fest', group: 'Amai Monogatari', date: 'Sab, 29 Nov', venue: 'GOR Bulungan', member: 'Lissa', color: 'pink', qty: 2, status: 'belum' },
       { id: 't2', kind: 'cheki', event: 'Idol Fest', group: 'Amai Monogatari', date: 'Sab, 29 Nov', venue: 'GOR Bulungan', member: 'Velyne', color: 'mint', qty: 1, status: 'belum' },
       { id: 't3', kind: 'entry', event: '3rd Anniversary Live', group: 'Amai Monogatari', date: 'Min, 14 Des', venue: 'Live house Kemang', member: 'Reguler', color: 'blue', qty: 1, status: 'belum' },
